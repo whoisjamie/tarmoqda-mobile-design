@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TARMOQDA Candidate App - API Supported Combined Prototype</title>
+  <style>
+    :root {
+      --brand: #1463E0;
+      --brand-dark: #0F4FC0;
+      --brand-light: #EAF2FF;
+      --bg: #FAFBFC;
+      --surface: #FFFFFF;
+      --text: #111827;
+      --muted: #677586;
+      --border: #E3E8EE;
+      --success: #12B76A;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+      --shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+      --shadow-sm: 0 4px 14px rgba(17, 24, 39, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #F4F8FF 0, var(--bg) 280px);
+      color: var(--text);
+      font-family: Manrope, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    .page {
+      width: min(1320px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 40px 0 90px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 28px;
+      align-items: start;
+      padding: 30px;
+      margin-bottom: 42px;
+      border: 1px solid rgba(227,232,238,0.9);
+      border-radius: 28px;
+      background: rgba(255,255,255,0.92);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .eyebrow, .pill, .badge, .endpoint {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .eyebrow {
+      min-height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--brand-light);
+      color: var(--brand-dark);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before, .pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand);
+    }
+
+    h1 {
+      max-width: 920px;
+      margin: 16px 0 10px;
+      font-size: 44px;
+      line-height: 1.04;
+    }
+
+    .hero-copy, .section-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .hero-copy { max-width: 880px; font-size: 16px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+
+    .pill, .endpoint {
+      min-height: 34px;
+      padding: 0 13px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .endpoint {
+      white-space: normal;
+      align-items: flex-start;
+      padding: 8px 10px;
+      border-radius: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      line-height: 1.35;
+    }
+
+    .hero-panel { display: grid; gap: 12px; }
+    .metric {
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+    .metric strong { display: block; margin-bottom: 6px; font-size: 28px; line-height: 1; }
+    .metric span { color: var(--muted); font-size: 12px; font-weight: 750; line-height: 1.45; }
+
+    .section { margin-top: 48px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+
+    .section-kicker {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .section-title { margin: 0; font-size: 30px; line-height: 1.12; }
+    .section-desc { max-width: 880px; margin-top: 8px; }
+    .section-note {
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--muted);
+      box-shadow: var(--shadow-sm);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .phone-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      gap: 30px 26px;
+      align-items: start;
+    }
+
+    .phone-card {
+      min-width: 0;
+      display: grid;
+      justify-items: center;
+      gap: 12px;
+    }
+
+    .annotation, .panel, .component-card {
+      width: 100%;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .annotation { max-width: 402px; }
+    .annotation h3, .panel h3, .component-card h3 { margin: 0 0 6px; font-size: 16px; line-height: 1.25; }
+    .annotation p, .panel p, .component-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+
+    .phone-frame {
+      width: min(100%, 402px);
+      padding: 12px;
+      border-radius: 40px;
+      background: linear-gradient(180deg, #161c27 0%, #070b12 100%);
+      box-shadow: 0 22px 60px rgba(7,11,18,.24);
+    }
+
+    .phone-screen {
+      position: relative;
+      height: 844px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 30px;
+      background: var(--bg);
+    }
+
+    .phone-notch {
+      position: absolute;
+      z-index: 6;
+      top: 10px;
+      left: 50%;
+      width: 124px;
+      height: 28px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: #070b12;
+    }
+
+    .status-bar {
+      z-index: 5;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px 6px;
+      background: rgba(250,251,252,.94);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    .phone-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding: 14px 16px 22px;
+      scrollbar-width: none;
+    }
+
+    .phone-body::-webkit-scrollbar, .bottom-sheet::-webkit-scrollbar { display: none; }
+    .phone-body.with-nav { padding-bottom: 96px; }
+    .phone-body.with-sticky { padding-bottom: 106px; }
+
+    .bottom-nav {
+      position: absolute;
+      z-index: 8;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      min-height: 72px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      padding: 10px 8px 8px;
+      border: 1px solid rgba(227,232,238,.9);
+      border-radius: 24px;
+      background: rgba(255,255,255,.96);
+      box-shadow: 0 14px 34px rgba(17,24,39,.14);
+      backdrop-filter: blur(14px);
+    }
+
+    .tab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      color: #8a94a3;
+      font-size: 10px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .tab.active { color: var(--brand); }
+    .tab-icon { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 13px; font-weight: 900; }
+    .tab.active .tab-icon { background: var(--brand-light); }
+    .unread { position: absolute; top: 3px; right: 18px; min-width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; padding: 0 5px; border-radius: 999px; background: var(--danger); color: #fff; border: 2px solid #fff; font-size: 10px; font-weight: 900; }
+
+    .screen-top, .row, .between, .card-row { display: flex; align-items: center; gap: 12px; }
+    .between, .card-row { justify-content: space-between; }
+    .screen-title { margin: 0; font-size: 24px; line-height: 1.12; }
+    .screen-subtitle { margin: 4px 0 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .label { display: block; color: var(--muted); font-size: 11px; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; }
+    .value { margin-top: 4px; color: var(--text); font-size: 16px; font-weight: 850; line-height: 1.2; }
+    .small { color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+    .card, .job-card, .message-row, .warning-card, .success-card, .empty-state, .cv-card, .application-card, .company-card, .notification-row, .question-card, .api-card {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card, .message-row, .warning-card, .success-card, .empty-state, .cv-card, .application-card, .company-card, .notification-row, .question-card, .api-card { padding: 15px; }
+    .card.soft { background: linear-gradient(180deg, #F4F8FF 0, #fff 78%); border-color: #D9E7FF; }
+    .warning-card { background: #FFFCF5; border-color: #FEDF89; }
+    .success-card { background: #EFFBF5; border-color: #C7F0D8; }
+    .empty-state { min-height: 230px; display: grid; justify-items: center; align-content: center; gap: 10px; text-align: center; box-shadow: none; }
+
+    .job-card { padding: 15px; display: grid; gap: 12px; }
+    .logo, .avatar, .empty-art, .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+    .logo, .avatar { width: 46px; height: 46px; border-radius: 15px; background: var(--brand-light); color: var(--brand-dark); font-weight: 900; }
+    .avatar { border-radius: 50%; }
+    .empty-art { width: 62px; height: 62px; border-radius: 22px; background: var(--brand-light); color: var(--brand); font-size: 22px; font-weight: 900; }
+
+    .verified-badge, .warning-badge, .status-badge, .screen-tag, .salary-label, .location-label, .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .verified-badge { min-height: 24px; padding: 0 8px; border-radius: 999px; background: #ECFDF3; color: #067647; font-size: 10px; font-weight: 900; }
+    .verified-badge::before { content: "✓"; }
+    .warning-badge { min-height: 24px; padding: 0 8px; border-radius: 999px; background: #FFFBEB; color: #B54708; font-size: 10px; font-weight: 900; }
+    .status-badge, .screen-tag { min-height: 26px; padding: 0 9px; border: 1px solid var(--border); border-radius: 999px; background: #fff; color: var(--muted); font-size: 11px; font-weight: 900; }
+    .status-badge.active, .screen-tag.brand { background: var(--brand-light); color: var(--brand-dark); border-color: rgba(20,99,224,.16); }
+    .status-badge.success { background: #ECFDF3; color: #067647; border-color: #C7F0D8; }
+    .status-badge.warn { background: #FFFBEB; color: #B54708; border-color: #FEDF89; }
+    .status-badge.danger { background: #FEF3F2; color: #B42318; border-color: #FECDCA; }
+    .salary-label { width: fit-content; min-height: 30px; padding: 0 10px; border-radius: 999px; background: #ECFDF3; color: #067647; font-size: 12px; font-weight: 900; }
+    .location-label { min-height: 30px; padding: 0 10px; border-radius: 999px; background: #F2F4F7; color: var(--text); font-size: 12px; font-weight: 850; }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { min-height: 34px; padding: 0 12px; border: 1px solid var(--border); border-radius: 999px; background: #fff; color: var(--muted); font-size: 12px; font-weight: 850; }
+    .chip.active { background: var(--brand-light); color: var(--brand-dark); border-color: rgba(20,99,224,.16); }
+
+    .search-bar, .input, .textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: #fff;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      outline: none;
+      font-size: 13px;
+      font-weight: 750;
+    }
+    .search-bar { min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 13px; color: var(--muted); }
+    .input { min-height: 50px; padding: 0 13px; }
+    .textarea { min-height: 92px; padding: 12px 13px; resize: none; line-height: 1.45; }
+
+    .primary-btn, .secondary-btn, .ghost-btn, .danger-btn, .icon-btn {
+      min-width: 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 14px;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 900;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.18;
+    }
+    .primary-btn { background: var(--brand); color: #fff; box-shadow: 0 8px 18px rgba(20,99,224,.22); }
+    .secondary-btn { background: #fff; color: var(--text); border-color: var(--border); }
+    .ghost-btn { background: transparent; color: var(--muted); }
+    .danger-btn { background: #FEF3F2; color: #B42318; border-color: #FECDCA; }
+    .icon-btn { width: 42px; padding: 0; background: #fff; color: var(--text); border-color: var(--border); }
+    .button-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 10px; }
+    .button-row > button { width: 100%; }
+
+    .progress { height: 8px; overflow: hidden; border-radius: 999px; background: #DCE6F5; }
+    .progress span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--brand), #4F89F0); }
+    .timeline { display: grid; gap: 12px; }
+    .timeline-item { display: grid; grid-template-columns: 28px 1fr; gap: 10px; }
+    .dot { width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--brand-light); color: var(--brand); font-size: 12px; font-weight: 900; }
+
+    .sticky-action {
+      position: absolute;
+      z-index: 10;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid rgba(227,232,238,.95);
+      border-radius: 22px;
+      background: rgba(255,255,255,.96);
+      box-shadow: 0 14px 34px rgba(17,24,39,.14);
+      backdrop-filter: blur(14px);
+    }
+
+    .bottom-sheet {
+      position: absolute;
+      z-index: 20;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-height: 78%;
+      display: grid;
+      gap: 12px;
+      padding: 12px 16px 18px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 28px 28px 0 0;
+      background: #fff;
+      box-shadow: 0 -18px 40px rgba(17,24,39,.18);
+      scrollbar-width: none;
+    }
+    .sheet-handle { width: 44px; height: 5px; justify-self: center; border-radius: 999px; background: #D4DAE2; }
+    .dim { position: absolute; z-index: 15; inset: 0; background: rgba(17,24,39,.28); }
+    .toast { position: absolute; z-index: 30; top: 64px; left: 22px; right: 22px; min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid #C7F0D8; border-radius: 16px; background: #fff; color: #067647; box-shadow: var(--shadow); font-size: 13px; font-weight: 900; opacity: 0; transform: translateY(-10px); pointer-events: none; transition: .18s ease; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .message-row { display: flex; align-items: center; gap: 12px; }
+    .message-body { min-width: 0; flex: 1; }
+    .message-body p { margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bubble { max-width: 86%; padding: 12px 14px; border-radius: 18px; font-size: 13px; line-height: 1.45; }
+    .bubble.employer { background: #fff; border: 1px solid var(--border); }
+    .bubble.me { justify-self: end; margin-left: auto; background: var(--brand); color: #fff; }
+    .conversation { display: grid; gap: 10px; }
+
+    .api-grid, .component-grid { display: grid; grid-template-columns: repeat(3, minmax(260px, 1fr)); gap: 16px; }
+    .api-card { display: grid; gap: 10px; align-content: start; }
+    .api-card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .supported { color: #067647; font-weight: 900; }
+    .gap { color: #B54708; font-weight: 900; }
+
+    @media (max-width: 1100px) {
+      .hero, .api-grid, .component-grid { grid-template-columns: 1fr; }
+      .hero-panel { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 740px) {
+      .page { width: min(100% - 24px, 1320px); padding-top: 22px; }
+      .hero { padding: 22px 18px; }
+      h1 { font-size: 34px; }
+      .section-head { display: block; }
+      .section-note { margin-top: 12px; }
+      .phone-grid { grid-template-columns: 1fr; }
+      .phone-frame { width: min(100%, 402px); }
+      .hero-panel { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <span class="eyebrow">TARMOQDA Candidate API Board</span>
+        <h1>Combined candidate mobile prototype aligned to client API support</h1>
+        <p class="hero-copy">
+          A regenerated single-file design board combining the previous batches into an API-backed candidate app surface.
+          Screens are included when the client API supports them directly, and changed where the API currently supports a simpler condition.
+        </p>
+        <div class="pills">
+          <span class="pill">Candidate App</span>
+          <span class="pill">API Supported</span>
+          <span class="pill">Open Search</span>
+          <span class="pill">Applications</span>
+          <span class="pill">Resume</span>
+          <span class="pill">Messaging</span>
+          <span class="pill">Companies</span>
+        </div>
+      </div>
+      <aside class="hero-panel">
+        <div class="metric"><strong>33</strong><span>Client/public endpoints mapped into candidate screens</span></div>
+        <div class="metric"><strong>5</strong><span>Bottom tabs retained: Home, Search, Saved, Inbox, Profile</span></div>
+        <div class="metric"><strong>7</strong><span>Original batches compressed into one API-aligned board</span></div>
+      </aside>
+    </header>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">API coverage</p>
+          <h2 class="section-title">What stays, what changes</h2>
+          <p class="section-desc">The app keeps every supported candidate workflow. Unsupported product ideas are not presented as live features.</p>
+        </div>
+        <span class="section-note">Base URL: /v1</span>
+      </div>
+      <div class="api-grid">
+        <article class="api-card">
+          <h3><span class="supported">Supported screens</span></h3>
+          <ul>
+            <li>Phone OTP signup, password sign-in, forgot password</li>
+            <li>Open job search, job detail, company search/profile/jobs</li>
+            <li>Recommended jobs, dashboard stats, saved jobs</li>
+            <li>Apply, applications list/detail, withdraw</li>
+            <li>Resume basics, contact, experience, education, skills, preferences</li>
+            <li>Messaging, notifications, upcoming interviews, reports</li>
+          </ul>
+        </article>
+        <article class="api-card">
+          <h3><span class="gap">Modified from prior boards</span></h3>
+          <ul>
+            <li>Apply flow sends screening answers only; cover notes and contact confirmation are removed.</li>
+            <li>Interview screens are read-only upcoming interview details; no accept/reschedule/decline mutation exists.</li>
+            <li>CV upload is a single resume file upload plus resume profile editing; multi-CV manager and parsing are removed.</li>
+            <li>Privacy and notification preferences use generic client settings only.</li>
+          </ul>
+        </article>
+        <article class="api-card">
+          <h3><span class="gap">API gaps not shown as active tabs</span></h3>
+          <ul>
+            <li>Job alerts and deadline reminders need alert/reminder endpoints.</li>
+            <li>Company follow/unfollow needs company subscription endpoints.</li>
+            <li>Employer blocking needs block-list endpoints.</li>
+            <li>Telegram notification channel requires connection/settings endpoints.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Batch 1 + 2</p>
+          <h2 class="section-title">App shell, home, open search, job details</h2>
+          <p class="section-desc">Guest discovery is powered by open endpoints. Logged-in home adds dashboard and recommended jobs.</p>
+        </div>
+        <span class="section-note">GET /open/jobs/search · /open/jobs/:id · /client/dashboard</span>
+      </div>
+      <div class="phone-grid">
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span>5G 89%</span></div>
+              <div class="phone-body with-nav">
+                <div class="screen-top between">
+                  <div>
+                    <p class="label">Dashboard</p>
+                    <h3 class="screen-title">Salom, Aziz</h3>
+                    <p class="screen-subtitle">Tashkent · Android Developer</p>
+                  </div>
+                  <button class="icon-btn">🔔</button>
+                </div>
+                <div class="search-bar">🔎 Lavozim, kompaniya yoki kalit so‘z</div>
+                <div class="chip-row"><span class="chip active">Recommended</span><span class="chip">Hybrid</span><span class="chip">Salary shown</span><span class="chip">Verified</span></div>
+                <div class="card soft">
+                  <div class="between"><div><span class="label">Applications</span><div class="value">3 active</div></div><span class="status-badge active">Dashboard API</span></div>
+                  <p class="small">Uzum Market arizangizni ko‘rdi · 1 suhbat rejalashtirilgan</p>
+                </div>
+                <div class="job-card">
+                  <div class="row"><div class="logo">UM</div><div><strong>Android Developer</strong><p class="screen-subtitle">Uzum Market · <span class="verified-badge">Tasdiqlangan</span></p></div></div>
+                  <span class="salary-label">8 000 000–14 000 000 so‘m</span>
+                  <div class="between"><span class="location-label">Tashkent · Hybrid</span><button class="icon-btn save-toggle">♡</button></div>
+                </div>
+              </div>
+              <nav class="bottom-nav"><div class="tab active"><span class="tab-icon">H</span><span>Home</span></div><div class="tab"><span class="tab-icon">S</span><span>Search</span></div><div class="tab"><span class="tab-icon">B</span><span>Saved</span></div><div class="tab"><span class="tab-icon">I</span><span>Inbox</span></div><div class="tab"><span class="tab-icon">P</span><span>Profile</span></div></nav>
+            </div>
+          </div>
+          <div class="annotation"><h3>Logged-in home</h3><p>Uses dashboard stats and recommended jobs. Application tracker remains reachable from Home, not a tab.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span>5G 89%</span></div>
+              <div class="phone-body with-nav">
+                <div class="screen-top between"><h3 class="screen-title">Qidiruv</h3><span class="screen-tag brand">Open API</span></div>
+                <div class="search-bar">🔎 Android Developer</div>
+                <div class="button-row"><button class="secondary-btn">Sort</button><button class="secondary-btn">Filters</button></div>
+                <div class="chip-row"><span class="chip active">Tashkent</span><span class="chip">Hybrid</span><span class="chip">Junior/Mid</span><span class="chip">8M+</span></div>
+                <p class="small">124 ta vakansiya topildi</p>
+                <div class="job-card"><div class="row"><div class="logo">UM</div><div><strong>Android Developer</strong><p class="screen-subtitle">Uzum Market · <span class="verified-badge">Tasdiqlangan</span></p></div></div><span class="salary-label">8 000 000–14 000 000 so‘m</span><div class="between"><span class="location-label">Tashkent · Full-time</span><button class="icon-btn save-toggle">♡</button></div></div>
+                <div class="job-card"><div class="row"><div class="logo">OC</div><div><strong>Sotuvchi</strong><p class="screen-subtitle">Orom Market · <span class="warning-badge">Pending</span></p></div></div><span class="salary-label">3 000 000–5 000 000 so‘m</span><div class="between"><span class="location-label">Namangan · On-site</span><button class="icon-btn save-toggle">♡</button></div></div>
+              </div>
+              <nav class="bottom-nav"><div class="tab"><span class="tab-icon">H</span><span>Home</span></div><div class="tab active"><span class="tab-icon">S</span><span>Search</span></div><div class="tab"><span class="tab-icon">B</span><span>Saved</span></div><div class="tab"><span class="tab-icon">I</span><span>Inbox</span></div><div class="tab"><span class="tab-icon">P</span><span>Profile</span></div></nav>
+            </div>
+          </div>
+          <div class="annotation"><h3>Search results</h3><p>Only filters documented by the API are shown: search, type, location, region, field, experience, salary, page, limit.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span>5G 89%</span></div>
+              <div class="phone-body with-sticky">
+                <div class="screen-top between"><button class="icon-btn">←</button><div class="row"><button class="icon-btn">↗</button><button class="icon-btn save-toggle">♡</button></div></div>
+                <div class="row"><div class="logo">UM</div><div><h3 class="screen-title">Android Developer</h3><p class="screen-subtitle">Uzum Market · <span class="verified-badge">Tasdiqlangan</span></p></div></div>
+                <span class="salary-label">8 000 000–14 000 000 so‘m</span>
+                <div class="chip-row"><span class="chip">Tashkent</span><span class="chip">Hybrid</span><span class="chip">Full-time</span><span class="chip">2+ years</span></div>
+                <div class="card"><span class="label">About the role</span><p class="small">Kotlin, Android SDK, REST API va Firebase bilan ishlaydigan product teamga dasturchi kerak.</p></div>
+                <div class="card"><span class="label">Requirements</span><p class="small">Android bo‘yicha 2+ yil tajriba, Uzbek/Russian communication, clean code, Git workflow.</p></div>
+                <div class="company-card"><div class="between"><div><span class="label">Company</span><div class="value">Uzum Market</div><p class="small">Retail / Tech · Tashkent · 24 open jobs</p></div><span class="verified-badge">Verified</span></div></div>
+              </div>
+              <div class="sticky-action"><button class="icon-btn save-toggle">♡</button><button class="primary-btn">Ariza yuborish</button></div>
+            </div>
+          </div>
+          <div class="annotation"><h3>Job detail</h3><p>Open job details remain available to guests. Apply/save actions require authenticated client endpoints.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Batch 3</p>
+          <h2 class="section-title">Authentication and resume setup</h2>
+          <p class="section-desc">The API supports phone OTP signup, mobile sign-in, forgot password, profile update, avatar upload, resume upload, and structured resume fields.</p>
+        </div>
+        <span class="section-note">/client/auth · /resume · /upload</span>
+      </div>
+      <div class="phone-grid">
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span>5G 89%</span></div><div class="phone-body"><span class="screen-tag brand">Mobile signup</span><h3 class="screen-title">Telefon orqali ro‘yxatdan o‘tish</h3><p class="screen-subtitle">Google, email magic link va Telegram login API’da yo‘q. Primary flow: phone OTP + username + password.</p><label class="label">Phone</label><input class="input" value="+998 90 123 45 67" /><button class="primary-btn">SMS kod yuborish</button><div class="card"><span class="label">Next endpoints</span><div class="endpoint">POST /client/auth/mobile/signup/verify</div><div class="endpoint">POST /client/auth/mobile/signup/create</div></div><button class="ghost-btn">Mehmon sifatida ishlarni ko‘rish</button></div></div></div>
+          <div class="annotation"><h3>API-backed auth</h3><p>Kept phone OTP, username/password account creation, sign-in, resend OTP, forgot password, and signout.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span>5G 89%</span></div><div class="phone-body"><span class="screen-tag brand">Resume basics</span><h3 class="screen-title">Profilni sozlash</h3><div class="card soft"><div class="row"><div class="avatar">AK</div><div><strong>Aziz Karimov</strong><p class="screen-subtitle">Android Developer · Tashkent, Chilonzor</p></div></div><div class="progress"><span style="width:72%"></span></div></div><label class="label">Headline</label><input class="input" value="Android Developer" /><label class="label">Region</label><input class="input" value="Tashkent" /><label class="label">Address</label><input class="input" value="Chilonzor" /><textarea class="textarea">Kotlin, Firebase va REST API bilan mobil ilovalar yarataman.</textarea><button class="primary-btn">Saqlash</button></div></div></div>
+          <div class="annotation"><h3>Resume basics</h3><p>Maps to PUT /resume/basics. Profile photo maps to avatar upload before saving URL in profile data.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span>5G 89%</span></div><div class="phone-body"><span class="screen-tag brand">Upload resume</span><h3 class="screen-title">CV yuklash</h3><div class="cv-card"><div class="row"><div class="logo">PDF</div><div><strong>Aziz_Karimov_CV.pdf</strong><p class="screen-subtitle">PDF/DOCX · max 5MB</p></div></div><div class="progress"><span style="width:100%"></span></div><span class="status-badge success">Uploaded</span></div><div class="warning-card"><strong>CV parsing removed</strong><p class="small">API only returns uploaded file URL. Parsed review screens are replaced by manual resume sections.</p></div><button class="primary-btn">Resume profiliga qaytish</button></div></div></div>
+          <div class="annotation"><h3>CV flow changed</h3><p>Single upload is supported. Multi-CV manager and AI parsing were removed until dedicated endpoints exist.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Batch 4</p>
+          <h2 class="section-title">Apply flow and applications tracker</h2>
+          <p class="section-desc">Apply now sends optional screening answers to the application endpoint. Tracker uses stages documented by the API.</p>
+        </div>
+        <span class="section-note">POST /client/applications/:postId</span>
+      </div>
+      <div class="phone-grid">
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span>5G 89%</span></div><div class="phone-body"><h3 class="screen-title">Ariza yuborish</h3><div class="job-card"><div class="row"><div class="logo">UM</div><div><strong>Android Developer</strong><p class="screen-subtitle">Uzum Market · Tashkent</p></div></div><span class="salary-label">8 000 000–14 000 000 so‘m</span></div><div class="question-card"><span class="label">Required answer</span><div class="value">Android bo‘yicha nechchi yil tajribangiz bor?</div><input class="input" value="3 yil" /></div><div class="question-card"><span class="label">Optional answer</span><div class="value">Qachondan ish boshlashingiz mumkin?</div><input class="input" value="2 hafta ichida" /></div><button class="primary-btn submit-demo">Ariza yuborish</button></div><div class="toast">Ariza yuborildi</div></div></div>
+          <div class="annotation"><h3>Simplified apply</h3><p>Contact confirmation, selected CV, and cover note are not in the application body, so the flow focuses on screening answers.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span>5G 89%</span></div><div class="phone-body with-nav"><div class="screen-top between"><h3 class="screen-title">Arizalarim</h3><span class="screen-tag brand">Profile</span></div><div class="chip-row"><span class="chip active">All</span><span class="chip">Applied</span><span class="chip">Interview</span><span class="chip">Offer</span><span class="chip">Rejected</span></div><div class="application-card"><div class="between"><div><strong>Android Developer</strong><p class="screen-subtitle">Uzum Market · Tashkent</p></div><span class="status-badge active">screening</span></div><p class="small">Applied today · updated 10:30</p></div><div class="application-card"><div class="between"><div><strong>Buxgalter</strong><p class="screen-subtitle">Samarqand Textile</p></div><span class="status-badge success">interview</span></div><p class="small">Suhbat: 27 May, 15:00</p></div><div class="application-card"><div class="between"><div><strong>Sotuvchi</strong><p class="screen-subtitle">Orom Market</p></div><span class="status-badge warn">applied</span></div><p class="small">Waiting for employer</p></div></div><nav class="bottom-nav"><div class="tab"><span class="tab-icon">H</span><span>Home</span></div><div class="tab"><span class="tab-icon">S</span><span>Search</span></div><div class="tab"><span class="tab-icon">B</span><span>Saved</span></div><div class="tab"><span class="tab-icon">I</span><span>Inbox</span></div><div class="tab active"><span class="tab-icon">P</span><span>Profile</span></div></nav></div></div>
+          <div class="annotation"><h3>Applications overview</h3><p>Stage filters match API values: applied, screening, interview, offer, hired, rejected.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span>5G 89%</span></div><div class="phone-body"><button class="icon-btn">←</button><h3 class="screen-title">Application detail</h3><div class="card soft"><span class="label">Current stage</span><div class="value">Interview</div><p class="small">Samarqand Textile · Buxgalter</p></div><div class="timeline"><div class="timeline-item"><span class="dot">✓</span><div><strong>Applied</strong><p class="small">Arizangiz yuborildi</p></div></div><div class="timeline-item"><span class="dot">✓</span><div><strong>Screening</strong><p class="small">Ish beruvchi tekshiruvdan o‘tkazdi</p></div></div><div class="timeline-item"><span class="dot">●</span><div><strong>Interview</strong><p class="small">27 May, 15:00 · Office</p></div></div></div><div class="button-row"><button class="secondary-btn">Message</button><button class="danger-btn">Withdraw</button></div></div></div></div>
+          <div class="annotation"><h3>Detail and withdraw</h3><p>Application detail and withdrawal are supported. Offer actions remain display-only unless future endpoints are added.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Batch 5</p>
+          <h2 class="section-title">Messaging, notifications, upcoming interviews</h2>
+          <p class="section-desc">Inbox uses the messaging endpoints. Interview actions are modified to read-only details because the API only exposes upcoming interviews for clients.</p>
+        </div>
+        <span class="section-note">/messaging · /notification · /interview/mine</span>
+      </div>
+      <div class="phone-grid">
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span>5G 89%</span></div><div class="phone-body with-nav"><div class="screen-top between"><h3 class="screen-title">Inbox</h3><span class="status-badge active">3 unread</span></div><div class="search-bar">🔎 Xabarlarni qidirish</div><div class="message-row"><div class="logo">UM</div><div class="message-body"><strong>Uzum Market</strong><p>Android Developer bo‘yicha arizangiz ko‘rib chiqildi...</p></div><span class="status-badge success">New</span></div><div class="message-row"><div class="logo">ST</div><div class="message-body"><strong>Samarqand Textile</strong><p>Suhbat vaqti: 27 May, 15:00</p></div><span class="status-badge active">Interview</span></div><div class="message-row"><div class="logo">TM</div><div class="message-body"><strong>TARMOQDA</strong><p>Hech qachon ish uchun pul to‘lamang.</p></div><span class="status-badge warn">Safety</span></div></div><nav class="bottom-nav"><div class="tab"><span class="tab-icon">H</span><span>Home</span></div><div class="tab"><span class="tab-icon">S</span><span>Search</span></div><div class="tab"><span class="tab-icon">B</span><span>Saved</span></div><div class="tab active"><span class="tab-icon">I</span><span>Inbox</span><span class="unread">3</span></div><div class="tab"><span class="tab-icon">P</span><span>Profile</span></div></nav></div></div>
+          <div class="annotation"><h3>Conversation list</h3><p>Uses full conversation list, polling, read, archive, and send message endpoints.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span>5G 89%</span></div><div class="phone-body"><div class="screen-top between"><button class="icon-btn">←</button><div><strong>Uzum Market</strong><p class="screen-subtitle">Android Developer</p></div><span class="verified-badge">Verified</span></div><div class="conversation"><div class="bubble employer">Assalomu alaykum, Aziz. Arizangizni ko‘rib chiqdik.</div><div class="bubble me">Assalomu alaykum. Rahmat, savollaringizga tayyorman.</div><div class="bubble employer">Suhbat taklifi yuborildi. Tafsilotlar Interview bo‘limida.</div></div><div class="warning-card"><strong>Safety</strong><p class="small">Ishga kirish uchun pul so‘ralsa, report yuboring.</p></div><div class="search-bar">Xabar yozish...</div><button class="primary-btn">Yuborish</button></div></div></div>
+          <div class="annotation"><h3>Message thread</h3><p>Message attachment and CV sent states are removed because send message supports text plus metadata only.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span>5G 89%</span></div><div class="phone-body"><h3 class="screen-title">Interviews</h3><div class="card soft"><span class="label">Upcoming</span><div class="value">Buxgalter interview</div><p class="small">Samarqand Textile · Office · 27 May, 15:00 · 45 min</p></div><div class="card"><span class="label">Location</span><div class="value">Samarqand, Registon ko‘chasi 12</div></div><div class="button-row"><button class="secondary-btn">Message employer</button><button class="ghost-btn">Open application</button></div><div class="warning-card"><strong>Read-only state</strong><p class="small">Accept, reschedule, and decline buttons are not shown because mutation endpoints are absent.</p></div><h3 class="screen-title" style="font-size:20px;">Notifications</h3><div class="notification-row"><strong>Uzum Market arizangizni ko‘rdi</strong><p class="small">2 soat oldin · unread</p></div><div class="notification-row"><strong>Yangi xabar</strong><p class="small">Inbox orqali javob bering</p></div></div></div></div>
+          <div class="annotation"><h3>Upcoming interviews</h3><p>Interview detail is displayed from GET /interview/mine. Notifications support read/delete flows.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Batch 6</p>
+          <h2 class="section-title">Profile, resume sections, settings</h2>
+          <p class="section-desc">Profile is rebuilt around the documented resume model: basics, contact, experience, education, skills/langs, and job preferences.</p>
+        </div>
+        <span class="section-note">GET /resume/me · PUT /resume/* · PUT /client/me</span>
+      </div>
+      <div class="phone-grid">
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span>5G 89%</span></div><div class="phone-body with-nav"><div class="card soft"><div class="row"><div class="avatar">AK</div><div><h3 class="screen-title">Aziz Karimov</h3><p class="screen-subtitle">Android Developer · Tashkent, Chilonzor</p></div></div><div class="progress"><span style="width:78%"></span></div><p class="small">Resume completion 78%</p></div><div class="card-row card"><div><span class="label">Resume basics</span><div class="value">Headline, region, bio</div></div><span>›</span></div><div class="card-row card"><div><span class="label">Experience</span><div class="value">2 records</div></div><span>›</span></div><div class="card-row card"><div><span class="label">Education</span><div class="value">Dongseo University</div></div><span>›</span></div><div class="card-row card"><div><span class="label">Skills & languages</span><div class="value">Kotlin, Android, Uzbek, English</div></div><span>›</span></div><div class="card-row card"><div><span class="label">Job preferences</span><div class="value">Full-time · Remote/Hybrid · 8M+</div></div><span>›</span></div></div><nav class="bottom-nav"><div class="tab"><span class="tab-icon">H</span><span>Home</span></div><div class="tab"><span class="tab-icon">S</span><span>Search</span></div><div class="tab"><span class="tab-icon">B</span><span>Saved</span></div><div class="tab"><span class="tab-icon">I</span><span>Inbox</span></div><div class="tab active"><span class="tab-icon">P</span><span>Profile</span></div></nav></div></div>
+          <div class="annotation"><h3>Profile overview</h3><p>Certificates, portfolio manager, hidden-company lists, and blocked-company screens are removed unless stored later in explicit endpoints.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span>5G 89%</span></div><div class="phone-body"><h3 class="screen-title">Experience</h3><div class="card"><span class="label">Current</span><div class="value">Android Developer · Freelance</div><p class="small">2023 — Present · Kotlin, REST API, Firebase</p></div><label class="label">Job title</label><input class="input" value="Android Developer" /><label class="label">Company</label><input class="input" value="Freelance" /><label class="label">Location</label><input class="input" value="Tashkent" /><textarea class="textarea">Product ilovalar uchun Android features ishlab chiqdim.</textarea><div class="button-row"><button class="secondary-btn">Delete</button><button class="primary-btn">Save</button></div></div></div></div>
+          <div class="annotation"><h3>Experience editor</h3><p>Add/update/delete experience and education are directly supported by resume endpoints.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span>5G 89%</span></div><div class="phone-body"><h3 class="screen-title">Job preferences</h3><label class="label">Job type</label><div class="chip-row"><span class="chip active">fulltime</span><span class="chip">parttime</span><span class="chip">contract</span></div><label class="label">Location</label><div class="chip-row"><span class="chip active">remote</span><span class="chip active">hybrid</span><span class="chip">onsite</span></div><label class="label">Salary range</label><div class="button-row"><input class="input" value="8 000 000" /><input class="input" value="14 000 000" /></div><div class="card-row card"><div><span class="label">Remote</span><div class="value">true</div></div><span class="status-badge success">On</span></div><button class="primary-btn">Preferences saqlash</button><div class="card"><span class="label">Settings</span><p class="small">Notification/privacy preferences can be saved in client.settings, but dedicated channel controls are not documented.</p></div></div></div></div>
+          <div class="annotation"><h3>Preferences and settings</h3><p>Salary and job preferences map to /resume/jobpref. Generic profile settings map to PUT /client/me.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Batch 7</p>
+          <h2 class="section-title">Saved jobs, companies, reports</h2>
+          <p class="section-desc">Saved jobs and public company discovery remain. Job alerts, followed companies, and reminders are presented as API gaps instead of app screens.</p>
+        </div>
+        <span class="section-note">/client/jobs/saved · /open/biz · /moderation/report</span>
+      </div>
+      <div class="phone-grid">
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span>5G 89%</span></div><div class="phone-body with-nav"><div class="screen-top between"><h3 class="screen-title">Saqlanganlar</h3><span class="status-badge active">4</span></div><div class="search-bar">🔎 Saqlangan vakansiyalar</div><div class="job-card"><div class="between"><div><strong>Android Developer</strong><p class="screen-subtitle">Uzum Market · <span class="verified-badge">Verified</span></p></div><button class="icon-btn save-toggle">♥</button></div><span class="salary-label">8 000 000–14 000 000 so‘m</span><span class="location-label">Tashkent · Hybrid</span></div><div class="job-card"><div class="between"><div><strong>Buxgalter</strong><p class="screen-subtitle">Samarqand Textile · <span class="verified-badge">Verified</span></p></div><button class="icon-btn save-toggle">♥</button></div><span class="salary-label">5 000 000–8 000 000 so‘m</span><span class="location-label">Samarkand · On-site</span></div><div class="warning-card"><strong>Job alerts removed</strong><p class="small">No saved-search or alert endpoint exists in the client API.</p></div></div><nav class="bottom-nav"><div class="tab"><span class="tab-icon">H</span><span>Home</span></div><div class="tab"><span class="tab-icon">S</span><span>Search</span></div><div class="tab active"><span class="tab-icon">B</span><span>Saved</span></div><div class="tab"><span class="tab-icon">I</span><span>Inbox</span></div><div class="tab"><span class="tab-icon">P</span><span>Profile</span></div></nav></div></div>
+          <div class="annotation"><h3>Saved jobs</h3><p>Save, unsave, and saved jobs list are API-backed. Reminder setup is removed until a reminder API exists.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span>5G 89%</span></div><div class="phone-body with-nav"><div class="screen-top between"><button class="icon-btn">←</button><button class="icon-btn">!</button></div><div class="card soft"><div class="row"><div class="logo">UM</div><div><h3 class="screen-title">Uzum Market</h3><p class="screen-subtitle">Retail / Tech · Tashkent · 1000+ employees</p><span class="verified-badge">Verified Employer</span></div></div></div><div class="card"><span class="label">About company</span><p class="small">Uzum Market is a commerce and technology company serving customers across Uzbekistan.</p></div><div class="chip-row"><span class="chip active">24 open jobs</span><span class="chip">Retail</span><span class="chip">Technology</span></div><div class="job-card"><strong>Android Developer</strong><span class="salary-label">8M–14M so‘m</span><span class="location-label">Tashkent · Hybrid</span></div><div class="warning-card"><strong>Follow removed</strong><p class="small">Company follow state is not shown because no follow endpoint exists.</p></div></div><nav class="bottom-nav"><div class="tab"><span class="tab-icon">H</span><span>Home</span></div><div class="tab active"><span class="tab-icon">S</span><span>Search</span></div><div class="tab"><span class="tab-icon">B</span><span>Saved</span></div><div class="tab"><span class="tab-icon">I</span><span>Inbox</span></div><div class="tab"><span class="tab-icon">P</span><span>Profile</span></div></nav></div></div>
+          <div class="annotation"><h3>Company profile</h3><p>Public company search, company profile, and company jobs are supported without authentication.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span>5G 89%</span></div><div class="phone-body"><h3 class="screen-title">Report content</h3><div class="warning-card"><strong>Employer asks for money</strong><p class="small">Ishga kirish uchun hech qachon pul to‘lamang.</p></div><label class="label">Target type</label><div class="chip-row"><span class="chip active">Post</span><span class="chip">Conversation</span><span class="chip">Business</span></div><label class="label">Category</label><div class="chip-row"><span class="chip">spam</span><span class="chip active">scam</span><span class="chip">inappropriate</span><span class="chip">other</span></div><textarea class="textarea">Ish beruvchi suhbatdan oldin to‘lov qilishni so‘radi.</textarea><button class="primary-btn report-demo">Hisobot yuborish</button></div><div class="toast">Hisobot yuborildi</div></div></div>
+          <div class="annotation"><h3>Report flow</h3><p>Maps to public/open report or moderation report with target type and category values.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Reusable components</p>
+          <h2 class="section-title">API-aligned component set</h2>
+          <p class="section-desc">Components kept from the original design system, adjusted to only represent API-supported states.</p>
+        </div>
+      </div>
+      <div class="component-grid">
+        <article class="component-card">
+          <h3>Job and company components</h3>
+          <div class="job-card"><div class="row"><div class="logo">UM</div><div><strong>Android Developer</strong><p class="screen-subtitle">Uzum Market · <span class="verified-badge">Tasdiqlangan</span></p></div></div><span class="salary-label">8 000 000–14 000 000 so‘m</span><div class="between"><span class="location-label">Tashkent · Hybrid</span><button class="icon-btn save-toggle">♡</button></div></div>
+          <div class="chip-row"><span class="chip active">Search filter</span><span class="chip">Saved</span><span class="chip">Company jobs</span></div>
+        </article>
+        <article class="component-card">
+          <h3>Application and status components</h3>
+          <div class="application-card"><div class="between"><div><strong>Buxgalter</strong><p class="screen-subtitle">Samarqand Textile</p></div><span class="status-badge success">interview</span></div></div>
+          <div class="timeline"><div class="timeline-item"><span class="dot">✓</span><div><strong>Applied</strong><p class="small">Supported stage</p></div></div><div class="timeline-item"><span class="dot">●</span><div><strong>Offer</strong><p class="small">Supported stage</p></div></div></div>
+        </article>
+        <article class="component-card">
+          <h3>API gap components</h3>
+          <div class="warning-card"><strong>Feature not enabled</strong><p class="small">Job alerts, reminders, follows, block lists, and interview action mutations require additional endpoints.</p></div>
+          <div class="button-row"><button class="secondary-btn">View supported flow</button><button class="ghost-btn">API gap noted</button></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll('.save-toggle').forEach((button) => {
+      button.addEventListener('click', () => {
+        button.textContent = button.textContent.trim() === '♥' ? '♡' : '♥';
+        button.style.color = button.textContent.trim() === '♥' ? 'var(--brand)' : 'var(--text)';
+      });
+    });
+
+    document.querySelectorAll('.submit-demo, .report-demo').forEach((button) => {
+      button.addEventListener('click', () => {
+        const phone = button.closest('.phone-screen');
+        const toast = phone && phone.querySelector('.toast');
+        if (!toast) return;
+        toast.classList.add('show');
+        window.setTimeout(() => toast.classList.remove('show'), 1600);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TARMOQDA Candidate App - Batch 6</title>
+  <style>
+    :root {
+      --brand: #1463E0;
+      --brand-dark: #0F4FC0;
+      --brand-light: #EAF2FF;
+      --bg: #FAFBFC;
+      --surface: #FFFFFF;
+      --text: #111827;
+      --muted: #677586;
+      --border: #E3E8EE;
+      --success: #12B76A;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+      --shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+      --shadow-soft: 0 4px 14px rgba(17, 24, 39, 0.06);
+      --shadow-strong: 0 18px 42px rgba(17, 24, 39, 0.16);
+      --radius: 20px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --radius-xs: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: linear-gradient(180deg, #f4f8ff 0, var(--bg) 260px), var(--bg);
+      font-family: Manrope, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    .page {
+      width: min(1320px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 40px 0 96px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 28px;
+      align-items: start;
+      padding: 30px;
+      margin-bottom: 42px;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(227,232,238,0.92);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .eyebrow, .pill, .screen-tag, .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .eyebrow {
+      min-height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--brand-light);
+      color: var(--brand-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before, .pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand);
+    }
+
+    h1 {
+      margin: 16px 0 10px;
+      max-width: 940px;
+      font-size: 44px;
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 860px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .pill {
+      min-height: 34px;
+      padding: 0 13px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .hero-panel {
+      width: 320px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .metric {
+      padding: 16px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .metric strong { display: block; margin-bottom: 7px; font-size: 28px; line-height: 1; }
+    .metric span { display: block; color: var(--muted); font-size: 12px; font-weight: 700; line-height: 1.4; }
+
+    .section { margin-top: 46px; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+
+    .section-kicker {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .section-desc {
+      max-width: 900px;
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .section-note {
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--muted);
+      box-shadow: var(--shadow-soft);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .phone-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      gap: 30px 26px;
+      align-items: start;
+    }
+
+    .phone-card {
+      display: grid;
+      justify-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .annotation, .component-panel, .state-panel {
+      width: 100%;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .annotation { max-width: 402px; }
+
+    .annotation h3, .component-panel h3, .state-panel h3 { margin: 0 0 6px; font-size: 16px; line-height: 1.25; }
+    .annotation p, .component-panel p, .state-panel p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+
+    .phone-frame {
+      width: min(100%, 402px);
+      padding: 12px;
+      border-radius: 40px;
+      background: linear-gradient(180deg, #161c27 0%, #070b12 100%);
+      box-shadow: 0 22px 60px rgba(7,11,18,0.24);
+    }
+
+    .phone-screen {
+      position: relative;
+      height: 844px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 30px;
+      background: var(--bg);
+    }
+
+    .phone-notch {
+      position: absolute;
+      z-index: 6;
+      top: 10px;
+      left: 50%;
+      width: 124px;
+      height: 28px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: #070b12;
+    }
+
+    .status-bar {
+      z-index: 5;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px 6px;
+      background: rgba(250,251,252,0.94);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .status-icons { display: flex; align-items: center; gap: 7px; color: var(--muted); }
+
+    .phone-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding: 14px 16px 22px;
+      scrollbar-width: none;
+    }
+
+    .phone-body::-webkit-scrollbar { display: none; }
+
+    .phone-body.with-nav { padding-bottom: 94px; }
+
+    .screen-top, .row, .card-row, .inline-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .screen-top, .card-row { justify-content: space-between; }
+    .centered { align-items: center; justify-content: center; text-align: center; }
+
+    .screen-title { margin: 0; font-size: 24px; line-height: 1.12; letter-spacing: 0; }
+    .screen-subtitle { margin: 4px 0 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+
+    .screen-tag {
+      min-height: 26px;
+      align-self: flex-start;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .screen-tag.brand { background: var(--brand-light); color: var(--brand-dark); border-color: rgba(20,99,224,0.16); }
+    .screen-tag.success { background: #edfbf4; color: #067647; border-color: #c8f1d9; }
+    .screen-tag.warn { background: #fff8eb; color: #a05a00; border-color: #f8dfa3; }
+    .screen-tag.danger { background: #fff1f1; color: #b42318; border-color: #ffd5d2; }
+
+    .avatar, .icon-btn, .tab-icon, .empty-art, .file-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+
+    .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--brand-light);
+      color: var(--brand-dark);
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .avatar.sm { width: 46px; height: 46px; font-size: 16px; }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      color: var(--text);
+      box-shadow: var(--shadow-soft);
+      font-weight: 900;
+    }
+
+    .card,
+    .profile-header,
+    .profile-section,
+    .cv-card,
+    .experience-card,
+    .education-card,
+    .certificate-card,
+    .portfolio-card,
+    .preference-card,
+    .privacy-card,
+    .toggle-row,
+    .hidden-company-row,
+    .settings-row,
+    .danger-card,
+    .bottom-sheet,
+    .modal,
+    .success-toast,
+    .error-card,
+    .empty-state {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card,
+    .profile-header,
+    .profile-section,
+    .cv-card,
+    .experience-card,
+    .education-card,
+    .certificate-card,
+    .portfolio-card,
+    .preference-card,
+    .privacy-card,
+    .toggle-row,
+    .hidden-company-row,
+    .settings-row,
+    .danger-card,
+    .error-card,
+    .empty-state {
+      padding: 15px;
+    }
+
+    .card.soft, .profile-header {
+      background: linear-gradient(180deg, #f4f8ff 0%, #fff 74%);
+      border-color: #d9e7ff;
+    }
+
+    .danger-card, .error-card {
+      background: #fff1f1;
+      border-color: #ffd5d2;
+    }
+
+    .success-card {
+      padding: 15px;
+      border: 1px solid #ccefd9;
+      border-radius: var(--radius);
+      background: #effbf5;
+    }
+
+    .label {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .value { margin-top: 4px; color: var(--text); font-size: 16px; font-weight: 850; line-height: 1.2; }
+    .muted { color: var(--muted); }
+    .small { font-size: 12px; line-height: 1.5; }
+
+    .primary-btn, .secondary-btn, .ghost-btn, .danger-btn {
+      min-width: 0;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 14px;
+      padding: 0 16px;
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 850;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.18;
+    }
+
+    .primary-btn { color: #fff; background: var(--brand); box-shadow: 0 8px 18px rgba(20,99,224,0.22); }
+    .secondary-btn { color: var(--text); background: #fff; border-color: var(--border); }
+    .ghost-btn { color: var(--muted); background: transparent; }
+    .danger-btn { color: #fff; background: var(--danger); box-shadow: 0 8px 18px rgba(239,68,68,0.18); }
+
+    .button-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+      gap: 10px;
+    }
+    .button-row > .primary-btn, .button-row > .secondary-btn, .button-row > .ghost-btn, .button-row > .danger-btn { width: 100%; }
+
+    .completion-bar {
+      width: 100%;
+      height: 8px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #dce6f5;
+    }
+
+    .completion-bar span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--brand), #4f89f0);
+    }
+
+    .skill-chip, .chip {
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .skill-chip.active, .chip.active {
+      background: var(--brand-light);
+      color: var(--brand-dark);
+      border-color: rgba(20,99,224,0.16);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      overflow: visible;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .chip-row::-webkit-scrollbar { display: none; }
+
+    .field { display: grid; gap: 7px; }
+    .field-label { color: var(--text); font-size: 13px; font-weight: 850; }
+
+    .input, .textarea {
+      width: 100%;
+      min-height: 52px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #fff;
+      color: var(--text);
+      box-shadow: var(--shadow-soft);
+      outline: none;
+    }
+
+    .textarea { min-height: 96px; padding: 12px 14px; resize: none; line-height: 1.5; }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 5px 0 0;
+    }
+
+    .section-label h3 { margin: 0; font-size: 16px; line-height: 1.2; }
+    .section-link { color: var(--brand); font-size: 12px; font-weight: 850; }
+
+    .profile-section, .settings-row, .toggle-row, .hidden-company-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cv-card, .experience-card, .education-card, .certificate-card, .portfolio-card, .preference-card, .privacy-card {
+      display: grid;
+      gap: 10px;
+    }
+
+    .file-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--brand-light);
+      color: var(--brand);
+      font-weight: 900;
+    }
+
+    .cv-card.selected {
+      border-color: rgba(20,99,224,0.24);
+      background: linear-gradient(180deg, #f4f8ff 0%, #fff 80%);
+    }
+
+    .language-level {
+      display: grid;
+      gap: 9px;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #fff;
+    }
+
+    .level-options {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .level-options button {
+      min-height: 32px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .level-options button.active {
+      color: var(--brand-dark);
+      background: var(--brand-light);
+      border-color: rgba(20,99,224,0.16);
+    }
+
+    .toggle {
+      width: 42px;
+      height: 24px;
+      position: relative;
+      border-radius: 999px;
+      background: #d4dae2;
+      flex: 0 0 auto;
+    }
+
+    .toggle::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 4px rgba(17,24,39,0.18);
+      transition: transform 160ms ease;
+    }
+
+    .toggle.on { background: var(--brand); }
+    .toggle.on::after { transform: translateX(18px); }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .info-tile {
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #fff;
+    }
+
+    .info-tile strong { display: block; margin-top: 4px; font-size: 14px; line-height: 1.25; }
+
+    .empty-state {
+      min-height: 230px;
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: 10px;
+      text-align: center;
+      box-shadow: none;
+    }
+
+    .empty-art {
+      width: 62px;
+      height: 62px;
+      border-radius: 22px;
+      background: var(--brand-light);
+      color: var(--brand);
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .bottom-nav {
+      position: absolute;
+      z-index: 8;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      min-height: 72px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      padding: 10px 8px 8px;
+      border: 1px solid rgba(227,232,238,0.9);
+      border-radius: 24px;
+      background: rgba(255,255,255,0.96);
+      box-shadow: 0 14px 34px rgba(17,24,39,0.14);
+      backdrop-filter: blur(14px);
+    }
+
+    .tab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      color: #8a94a3;
+      font-size: 10px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .tab.active { color: var(--brand); }
+    .tab-icon { width: 28px; height: 28px; border-radius: 10px; background: transparent; font-size: 13px; font-weight: 900; }
+    .tab.active .tab-icon { background: var(--brand-light); }
+
+    .dim { position: absolute; z-index: 15; inset: 0; background: rgba(17,24,39,0.28); }
+
+    .bottom-sheet {
+      position: absolute;
+      z-index: 20;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-height: 78%;
+      padding: 12px 16px 18px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      border-radius: 28px 28px 0 0;
+      box-shadow: 0 -18px 40px rgba(17,24,39,0.18);
+      scrollbar-width: none;
+    }
+
+    .bottom-sheet::-webkit-scrollbar { display: none; }
+
+    .modal {
+      position: absolute;
+      z-index: 22;
+      left: 20px;
+      right: 20px;
+      top: 50%;
+      padding: 16px;
+      transform: translateY(-50%);
+      box-shadow: var(--shadow-strong);
+    }
+
+    .sheet-handle { width: 44px; height: 5px; margin: 0 auto 14px; border-radius: 999px; background: #d4dae2; }
+    .sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .sheet-head h3, .modal h3 { margin: 0; font-size: 18px; }
+
+    .success-toast {
+      position: absolute;
+      z-index: 30;
+      top: 64px;
+      left: 22px;
+      right: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      opacity: 0;
+      transform: translateY(-12px);
+      pointer-events: none;
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+
+    .success-toast.show { opacity: 1; transform: translateY(0); }
+    .success-toast::before { content: "✓"; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: #ecfdf3; color: var(--success); font-weight: 900; }
+
+    .component-board { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    .component-stack { display: grid; gap: 14px; }
+    .component-panel { display: grid; gap: 12px; }
+    .token-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .state-grid { display: grid; grid-template-columns: repeat(4, minmax(240px, 1fr)); gap: 16px; }
+    .state-panel { display: grid; gap: 12px; align-content: start; min-height: 220px; }
+
+    @media (max-width: 1200px) {
+      .hero, .component-board { grid-template-columns: 1fr; }
+      .hero-panel { width: 100%; grid-template-columns: repeat(4, 1fr); }
+      .state-grid { grid-template-columns: repeat(2, minmax(260px, 1fr)); }
+    }
+
+    @media (max-width: 740px) {
+      .page { width: min(100% - 24px, 1320px); padding-top: 22px; }
+      .hero { padding: 22px 18px; }
+      h1 { font-size: 34px; }
+      .section-head { display: block; }
+      .section-note { margin-top: 12px; }
+      .hero-panel, .state-grid { grid-template-columns: 1fr; }
+      .phone-grid { grid-template-columns: 1fr; }
+      .phone-frame { width: min(100%, 402px); }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <span class="eyebrow">TARMOQDA Candidate App</span>
+        <h1>Batch 6: Profile + CV Manager + Privacy Settings</h1>
+        <p class="hero-copy">
+          Mobile-first candidate identity, CV, preferences, and privacy controls. This board covers profile overview,
+          professional sections, CV management, job preferences, privacy visibility, notification/language/account settings,
+          support, danger flows, empty states, and reusable components.
+        </p>
+        <div class="hero-pills">
+          <span class="pill">Candidate App</span>
+          <span class="pill">Mobile First</span>
+          <span class="pill">Profile</span>
+          <span class="pill">CV Manager</span>
+          <span class="pill">Privacy</span>
+          <span class="pill">Settings</span>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="Prototype summary">
+        <div class="metric"><strong>75%</strong><span>Profile completion</span></div>
+        <div class="metric"><strong>5</strong><span>CV manager states</span></div>
+        <div class="metric"><strong>4</strong><span>Privacy screens</span></div>
+        <div class="metric"><strong>5</strong><span>Settings screens</span></div>
+      </aside>
+    </header>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Section 2</p>
+          <h2 class="section-title">Profile overview</h2>
+          <p class="section-desc">Profile home gives candidates a useful dashboard for identity, CVs, applications, preferences, privacy, and completion quality.</p>
+        </div>
+        <span class="section-note">Profile tab active</span>
+      </div>
+
+      <div class="phone-grid">
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div>
+              <div class="phone-body with-nav">
+                <div class="profile-header">
+                  <div class="row">
+                    <div class="avatar">AK</div>
+                    <div>
+                      <h3 class="screen-title">Aziz Karimov</h3>
+                      <p class="screen-subtitle">Android Developer · Tashkent, Chilonzor</p>
+                      <span class="screen-tag success">Open to work</span>
+                    </div>
+                  </div>
+                  <div class="card-row" style="margin-top:12px;"><span class="label">Profile completion</span><strong>75%</strong></div>
+                  <div class="completion-bar"><span style="width:75%;"></span></div>
+                  <div class="button-row" style="margin-top:12px;"><button class="primary-btn">Edit profile</button><button class="secondary-btn">Public preview</button></div>
+                </div>
+                <div class="profile-section"><div><span class="label">CV Manager</span><div class="value">5 CVs · Default set</div></div><span class="screen-tag brand">Open</span></div>
+                <div class="profile-section"><div><span class="label">Applications Tracker</span><div class="value">3 active applications</div></div><span class="screen-tag">View</span></div>
+                <div class="profile-section"><div><span class="label">Job Preferences</span><div class="value">Hybrid / Remote · 8M so‘m</div></div><span class="screen-tag">Edit</span></div>
+                <div class="profile-section"><div><span class="label">Work Experience</span><div class="value">2 roles</div></div><span class="screen-tag">Edit</span></div>
+                <div class="profile-section"><div><span class="label">Education</span><div class="value">BSc Computer Science</div></div><span class="screen-tag">Edit</span></div>
+                <div class="profile-section"><div><span class="label">Skills</span><div class="value">Kotlin, Android, REST API</div></div><span class="screen-tag">Edit</span></div>
+                <div class="profile-section"><div><span class="label">Languages</span><div class="value">Uzbek · Russian · English</div></div><span class="screen-tag">Edit</span></div>
+                <div class="profile-section"><div><span class="label">Certificates</span><div class="value">2 added</div></div><span class="screen-tag">Open</span></div>
+                <div class="profile-section"><div><span class="label">Portfolio Links</span><div class="value">GitHub, LinkedIn</div></div><span class="screen-tag">Open</span></div>
+                <div class="profile-section"><div><span class="label">Privacy Settings</span><div class="value">Visible when I apply</div></div><span class="screen-tag">Manage</span></div>
+                <div class="profile-section"><div><span class="label">Account Settings</span><div class="value">Phone verified</div></div><span class="screen-tag">Open</span></div>
+              </div>
+              <nav class="bottom-nav"><div class="tab"><span class="tab-icon">H</span><span>Home</span></div><div class="tab"><span class="tab-icon">S</span><span>Search</span></div><div class="tab"><span class="tab-icon">B</span><span>Saved</span></div><div class="tab"><span class="tab-icon">I</span><span>Inbox</span></div><div class="tab active"><span class="tab-icon">P</span><span>Profile</span></div></nav>
+            </div>
+          </div>
+          <div class="annotation"><h3>A. Profile overview main</h3><p>Profile home surfaces identity, completion, CVs, applications, professional sections, privacy, and account settings.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div>
+              <div class="phone-body with-nav">
+                <h3 class="screen-title">Profile quality</h3>
+                <div class="card soft">
+                  <div class="card-row"><div><span class="label">Completion</span><div class="value">75% to‘ldirilgan</div></div><span class="screen-tag brand">Good</span></div>
+                  <div class="completion-bar" style="margin-top:10px;"><span style="width:75%;"></span></div>
+                  <p class="screen-subtitle">To‘liq profil ko‘proq mos vakansiyalar va tezroq ariza yuborishga yordam beradi.</p>
+                </div>
+                <div class="profile-section"><div><span class="label">High priority</span><div class="value">Add CV</div></div><button class="primary-btn">Upload</button></div>
+                <div class="profile-section"><div><span class="label">High priority</span><div class="value">Add work experience</div></div><button class="secondary-btn">Add</button></div>
+                <div class="profile-section"><div><span class="label">Medium</span><div class="value">Add 5 skills</div></div><button class="secondary-btn">Edit</button></div>
+                <div class="profile-section"><div><span class="label">Medium</span><div class="value">Add salary expectation</div></div><button class="secondary-btn">Set</button></div>
+                <div class="profile-section"><div><span class="label">Medium</span><div class="value">Add language levels</div></div><button class="secondary-btn">Add</button></div>
+                <div class="profile-section"><div><span class="label">Optional</span><div class="value">Add Telegram for reminders</div></div><button class="secondary-btn">Connect</button></div>
+                <div class="profile-section"><div><span class="label">Optional</span><div class="value">Add portfolio link</div></div><button class="secondary-btn">Add</button></div>
+              </div>
+              <nav class="bottom-nav"><div class="tab"><span class="tab-icon">H</span><span>Home</span></div><div class="tab"><span class="tab-icon">S</span><span>Search</span></div><div class="tab"><span class="tab-icon">B</span><span>Saved</span></div><div class="tab"><span class="tab-icon">I</span><span>Inbox</span></div><div class="tab active"><span class="tab-icon">P</span><span>Profile</span></div></nav>
+            </div>
+          </div>
+          <div class="annotation"><h3>B. Profile completion suggestions</h3><p>Suggestions are prioritized and explain the impact of each missing item.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Section 3</p>
+          <h2 class="section-title">Public profile and basic info</h2>
+          <p class="section-desc">Candidates can preview the employer-facing profile and edit core identity/contact information with verification and privacy notes.</p>
+        </div>
+      </div>
+
+      <div class="phone-grid">
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div>
+              <div class="phone-body">
+                <div class="screen-top"><button class="icon-btn">←</button><span class="screen-tag brand">Public preview</span></div>
+                <div class="profile-header">
+                  <div class="row"><div class="avatar">AK</div><div><h3 class="screen-title">Aziz Karimov</h3><p class="screen-subtitle">Android Developer · Tashkent, Chilonzor</p></div></div>
+                  <div class="mini-grid" style="margin-top:12px;"><div class="info-tile"><span class="label">Salary</span><strong>8 000 000 so‘m / oy</strong></div><div class="info-tile"><span class="label">Availability</span><strong>Available now</strong></div></div>
+                  <div class="chip-row" style="margin-top:12px;"><span class="chip active">Hybrid</span><span class="chip active">Remote</span><span class="chip active">CV added</span></div>
+                </div>
+                <div class="profile-section"><div><span class="label">Skills</span><div class="value">Kotlin, Android, JavaScript, REST API, Firebase</div></div></div>
+                <div class="profile-section"><div><span class="label">Languages</span><div class="value">Uzbek Fluent · Russian Intermediate · English Advanced</div></div></div>
+                <div class="experience-card"><span class="label">Work experience</span><div class="value">Android Developer · Freelance</div><p class="screen-subtitle">2023 — Present · Kotlin, Android, REST API, Firebase</p></div>
+                <div class="education-card"><span class="label">Education</span><div class="value">BSc Computer Science</div><p class="screen-subtitle">Dongseo University · 2021 — 2025</p></div>
+                <div class="portfolio-card"><span class="label">Portfolio</span><div class="value">GitHub · LinkedIn · Personal website</div></div>
+                <div class="card soft"><span class="label">Contact visibility</span><div class="value">Only employers you apply to or allow can see your contact details.</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="annotation"><h3>A. Public profile preview</h3><p>Employer-facing profile shows professional identity while contact details stay governed by privacy rules.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div>
+              <div class="phone-body">
+                <div class="screen-top"><button class="icon-btn">←</button><h3 class="screen-title">Edit basic info</h3></div>
+                <div class="card-row card"><div><span class="label">Profile photo</span><div class="value">AK avatar</div></div><div class="avatar sm">AK</div></div>
+                <div class="field"><span class="field-label">Full name</span><input class="input" value="Aziz Karimov" /></div>
+                <div class="field"><span class="field-label">Current title</span><input class="input" value="Android Developer" /></div>
+                <div class="field"><span class="field-label">City / region</span><input class="input" value="Tashkent" /></div>
+                <div class="field"><span class="field-label">District</span><input class="input" value="Chilonzor" /></div>
+                <div class="field"><span class="field-label">Phone number</span><input class="input" value="+998 90 123 45 67" /><span class="screen-tag success">Verified</span></div>
+                <div class="field"><span class="field-label">Email</span><input class="input" value="aziz.karimov@gmail.com" /><span class="screen-tag success">Verified</span></div>
+                <div class="field"><span class="field-label">Telegram username</span><input class="input" value="@azizkarimov" /></div>
+                <div class="field"><span class="field-label">Short bio</span><textarea class="textarea">Android ilovalar, REST API va Firebase bilan ishlaydigan mobil developer.</textarea></div>
+                <div class="card soft"><span class="label">Privacy note</span><div class="value">Kontaktlar kimga ko‘rinishini Privacy settings orqali boshqarasiz.</div></div>
+                <button class="primary-btn show-toast">Save changes</button>
+              </div>
+              <div class="success-toast">Changes saved</div>
+            </div>
+          </div>
+          <div class="annotation"><h3>B. Edit basic info</h3><p>Basic profile form includes +998 phone, verification status, Telegram, bio, and contact privacy note.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Section 4</p>
+          <h2 class="section-title">Work experience</h2>
+          <p class="section-desc">Experience screens support scanning, editing, deleting, and adding structured work history.</p>
+        </div>
+      </div>
+
+      <div class="phone-grid">
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div><div class="phone-body"><div class="screen-top"><button class="icon-btn">←</button><h3 class="screen-title">Work experience</h3></div><button class="primary-btn">Add experience</button><div class="experience-card"><div class="card-row"><div><span class="label">Android Developer</span><div class="value">Freelance</div></div><span class="screen-tag success">Present</span></div><p class="screen-subtitle">2023 — Present · Kotlin, Android, REST API, Firebase</p><div class="button-row"><button class="secondary-btn">Edit</button><button class="ghost-btn">Delete</button></div></div><div class="experience-card"><span class="label">Frontend Intern</span><div class="value">Local IT Company</div><p class="screen-subtitle">2022 — 2023 · JavaScript, Design, API integration</p><div class="button-row"><button class="secondary-btn">Edit</button><button class="ghost-btn">Delete</button></div></div></div></div></div>
+          <div class="annotation"><h3>A. Work experience list</h3><p>Existing roles are scannable and include edit/delete actions.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div><div class="phone-body"><div class="screen-top"><button class="icon-btn">←</button><h3 class="screen-title">Add experience</h3></div><div class="field"><span class="field-label">Job title</span><input class="input" value="Android Developer" /></div><div class="field"><span class="field-label">Company name</span><input class="input" value="Freelance" /></div><div class="field"><span class="field-label">Employment type</span><input class="input" value="Contract" /></div><div class="mini-grid"><div class="field"><span class="field-label">Start date</span><input class="input" value="2023" /></div><div class="field"><span class="field-label">End date</span><input class="input" value="Present" /></div></div><div class="toggle-row"><div><span class="label">Currently working</span><div class="value">Yes</div></div><span class="toggle on"></span></div><div class="field"><span class="field-label">Location</span><input class="input" value="Tashkent / Remote" /></div><div class="field"><span class="field-label">Description</span><textarea class="textarea">Android ilovalar, REST API va Firebase integratsiyasi.</textarea></div><div class="field"><span class="field-label">Skills used</span><div class="chip-row"><span class="skill-chip active">Kotlin</span><span class="skill-chip active">Android</span><span class="skill-chip active">REST API</span><span class="skill-chip active">Firebase</span></div></div><div class="button-row" style="margin-top:auto;"><button class="secondary-btn">Cancel</button><button class="primary-btn">Save</button><button class="ghost-btn">Delete</button></div></div></div></div>
+          <div class="annotation"><h3>B. Add/edit work experience</h3><p>Structured form captures title, company, type, dates, current role, location, description, and skills.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Section 5</p>
+          <h2 class="section-title">Education</h2>
+          <p class="section-desc">Education stays lightweight with enough structure for employer review and profile quality.</p>
+        </div>
+      </div>
+      <div class="phone-grid">
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div><div class="phone-body"><div class="screen-top"><button class="icon-btn">←</button><h3 class="screen-title">Education</h3></div><button class="primary-btn">Add education</button><div class="education-card"><span class="label">BSc Computer Science</span><div class="value">Dongseo University</div><p class="screen-subtitle">2021 — 2025</p><div class="button-row"><button class="secondary-btn">Edit</button><button class="ghost-btn">Delete</button></div></div></div></div></div>
+          <div class="annotation"><h3>A. Education list</h3><p>Education list shows degree, school, dates, and add/edit actions.</p></div>
+        </article>
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div><div class="phone-body"><div class="screen-top"><button class="icon-btn">←</button><h3 class="screen-title">Add education</h3></div><div class="field"><span class="field-label">School / university</span><input class="input" value="Dongseo University" /></div><div class="field"><span class="field-label">Degree</span><input class="input" value="BSc" /></div><div class="field"><span class="field-label">Field of study</span><input class="input" value="Computer Science" /></div><div class="mini-grid"><div class="field"><span class="field-label">Start year</span><input class="input" value="2021" /></div><div class="field"><span class="field-label">End year</span><input class="input" value="2025" /></div></div><div class="field"><span class="field-label">Description optional</span><textarea class="textarea">Software engineering, mobile development, databases.</textarea></div><button class="primary-btn" style="margin-top:auto;">Save education</button></div></div></div>
+          <div class="annotation"><h3>B. Add/edit education</h3><p>Education form covers university, degree, field, years, and optional notes.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Section 6</p>
+          <h2 class="section-title">Skills and languages</h2>
+          <p class="section-desc">Skills use chips with suggested groups, while languages use explicit proficiency selectors.</p>
+        </div>
+      </div>
+      <div class="phone-grid">
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div><div class="phone-body"><div class="screen-top"><button class="icon-btn">←</button><h3 class="screen-title">Skills</h3></div><input class="input" value="Search/add skill" /><div class="section-label"><h3>Selected skills</h3><span class="section-link">Reorder top skills</span></div><div class="chip-row"><span class="skill-chip active">Kotlin</span><span class="skill-chip active">Android</span><span class="skill-chip active">JavaScript</span><span class="skill-chip active">REST API</span><span class="skill-chip active">Firebase</span></div><div class="section-label"><h3>Suggested from CV</h3></div><div class="chip-row"><span class="skill-chip">Excel</span><span class="skill-chip">SMM</span><span class="skill-chip">Design</span></div><div class="section-label"><h3>Popular skills</h3></div><div class="chip-row"><span class="skill-chip">Sales</span><span class="skill-chip">Accounting</span><span class="skill-chip">Customer service</span></div><div class="chip-row"><span class="skill-chip">Russian</span><span class="skill-chip">English</span><span class="skill-chip">Driving license</span><span class="skill-chip">Teaching</span></div><div class="section-label"><h3>Skill categories</h3></div><div class="mini-grid"><div class="info-tile"><span class="label">Tech</span><strong>5 skills</strong></div><div class="info-tile"><span class="label">Languages</span><strong>2 skills</strong></div></div><button class="primary-btn" style="margin-top:auto;">Save skills</button></div></div></div>
+          <div class="annotation"><h3>A. Skills screen</h3><p>Skills manager supports search, selected skills, suggested skills, popular skills, categories, and reorder.</p></div>
+        </article>
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div><div class="phone-body"><div class="screen-top"><button class="icon-btn">←</button><h3 class="screen-title">Languages</h3></div><div class="language-level"><strong>Uzbek</strong><div class="level-options"><button>Beginner</button><button>Intermediate</button><button>Advanced</button><button class="active">Fluent</button></div><button class="ghost-btn">Remove</button></div><div class="language-level"><strong>Russian</strong><div class="level-options"><button>Beginner</button><button class="active">Intermediate</button><button>Advanced</button><button>Fluent</button></div><button class="ghost-btn">Remove</button></div><div class="language-level"><strong>English</strong><div class="level-options"><button>Beginner</button><button>Intermediate</button><button class="active">Advanced</button><button>Fluent</button></div><button class="ghost-btn">Remove</button></div><button class="secondary-btn">Add language</button><button class="primary-btn" style="margin-top:auto;">Save languages</button></div></div></div>
+          <div class="annotation"><h3>B. Languages screen</h3><p>Language levels are explicit and editable, with add/remove actions.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Section 7</p>
+          <h2 class="section-title">Certificates and portfolio</h2>
+          <p class="section-desc">Professional proof and public work links are optional, controlled, and easy to scan.</p>
+        </div>
+      </div>
+      <div class="phone-grid">
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div><div class="phone-body"><div class="screen-top"><button class="icon-btn">←</button><h3 class="screen-title">Certificates</h3></div><button class="primary-btn">Add certificate</button><div class="certificate-card"><span class="label">Certificate name</span><div class="value">Android Development Certificate</div><p class="screen-subtitle">Issuer: Google Developers · Issue date: 2024 · Credential link added</p><div class="button-row"><button class="secondary-btn">Edit</button><button class="ghost-btn">Upload file</button></div></div><div class="certificate-card"><span class="label">Certificate form fields</span><div class="value">Name · Issuer · Issue date · Expiry optional · Credential link · Upload file optional</div></div></div></div></div>
+          <div class="annotation"><h3>A. Certificates screen</h3><p>Certificates support issuer, dates, credential link, and optional file upload.</p></div>
+        </article>
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div><div class="phone-body"><div class="screen-top"><button class="icon-btn">←</button><h3 class="screen-title">Portfolio links</h3></div><button class="primary-btn">Add link</button><div class="portfolio-card"><span class="label">GitHub</span><div class="value">github.com/azizkarimov</div><div class="toggle-row" style="padding:0;box-shadow:none;border:0;"><span class="small muted">Visible to allowed employers</span><span class="toggle on"></span></div></div><div class="portfolio-card"><span class="label">LinkedIn</span><div class="value">linkedin.com/in/azizkarimov</div></div><div class="portfolio-card"><span class="label">More examples</span><div class="chip-row"><span class="chip">Behance</span><span class="chip">Personal website</span><span class="chip">Telegram portfolio channel</span><span class="chip">Google Drive portfolio</span></div></div><div class="field"><span class="field-label">Link title</span><input class="input" value="Personal website" /></div><div class="field"><span class="field-label">URL</span><input class="input" value="https://aziz.dev" /></div></div></div></div>
+          <div class="annotation"><h3>B. Portfolio links</h3><p>Portfolio links include common developer/designer channels and a visibility toggle.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Section 8</p>
+          <h2 class="section-title">Job preferences and salary</h2>
+          <p class="section-desc">Preferences shape recommendations, alerts, visibility, and employer expectations.</p>
+        </div>
+      </div>
+      <div class="phone-grid">
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div><div class="phone-body"><div class="screen-top"><button class="icon-btn">←</button><h3 class="screen-title">Job preferences</h3></div><div class="preference-card"><span class="label">Desired job titles</span><div class="chip-row"><span class="chip active">Android Developer</span><span class="chip">Mobile Developer</span></div></div><div class="preference-card"><span class="label">Preferred cities</span><div class="chip-row"><span class="chip active">Tashkent</span><span class="chip active">Chilonzor</span><span class="chip">Remote</span></div></div><div class="preference-card"><span class="label">Expected salary</span><div class="value">8 000 000 so‘m / oy</div><span class="screen-tag success">Negotiable</span></div><div class="preference-card"><span class="label">Work format</span><div class="chip-row"><span class="chip">On-site</span><span class="chip active">Hybrid</span><span class="chip active">Remote</span></div></div><div class="preference-card"><span class="label">Employment type</span><div class="chip-row"><span class="chip active">Full-time</span><span class="chip">Part-time</span><span class="chip">Internship</span><span class="chip">Contract</span></div></div><div class="preference-card"><span class="label">Availability</span><div class="chip-row"><span class="chip active">Available now</span><span class="chip">In 2 weeks</span><span class="chip">In 1 month</span><span class="chip">Open to offers</span></div></div><div class="preference-card"><span class="label">Preferred industries</span><div class="chip-row"><span class="chip active">E-commerce</span><span class="chip">Fintech</span><span class="chip">Education</span></div></div><div class="toggle-row"><div><span class="label">Job alert</span><div class="value">Enabled</div></div><span class="toggle on"></span></div></div></div></div>
+          <div class="annotation"><h3>A. Job preferences</h3><p>Preferences include titles, cities, salary, format, type, availability, industries, and job alerts.</p></div>
+        </article>
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div><div class="phone-body"><div class="screen-top"><button class="icon-btn">←</button><h3 class="screen-title">Salary expectation</h3></div><div class="field"><span class="field-label">Minimum expected salary</span><input class="input" value="8 000 000" /></div><div class="field"><span class="field-label">Currency</span><input class="input" value="UZS" /></div><div class="preference-card"><span class="label">Salary type</span><div class="chip-row"><span class="chip active">Monthly</span><span class="chip">Daily</span><span class="chip">Hourly</span><span class="chip">Per shift</span></div></div><div class="toggle-row"><div><span class="label">Negotiable</span><div class="value">Kelishiladi</div></div><span class="toggle on"></span></div><div class="toggle-row"><div><span class="label">Hide salary expectation from employers</span><div class="value">Employers will not see amount</div></div><span class="toggle"></span></div><button class="primary-btn" style="margin-top:auto;">Save salary</button></div></div></div>
+          <div class="annotation"><h3>B. Salary expectation edit</h3><p>Salary edit uses UZS, salary type, negotiable, and hide-from-employers toggle.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Section 9</p>
+          <h2 class="section-title">CV manager</h2>
+          <p class="section-desc">CV manager supports multiple CVs, default selection, parsing status, preview, replacement, deletion, and empty state recovery.</p>
+        </div>
+      </div>
+      <div class="phone-grid">
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div><div class="phone-body"><div class="screen-top"><button class="icon-btn">←</button><h3 class="screen-title">CV Manager</h3></div><button class="primary-btn">Upload new CV</button><div class="cv-card selected"><div class="row"><div class="file-icon">PDF</div><div><span class="label">Default CV</span><div class="value">Aziz_Karimov_CV.pdf</div><p class="screen-subtitle">Updated today · Uzbek · Used in 3 applications</p></div></div><div class="chip-row"><span class="chip active">Default</span><span class="chip active">Parsed</span><span class="chip">Preview</span><span class="chip">Rename</span><span class="chip">Replace</span><span class="chip">Delete</span></div></div><div class="cv-card"><div class="row"><div class="file-icon">PDF</div><div><div class="value">Android_CV.pdf</div><p class="screen-subtitle">English · Parsed · Used in 1 application</p></div></div><div class="chip-row"><span class="chip">Set default</span><span class="chip">Preview</span><span class="chip">Rename</span></div></div><div class="cv-card"><div class="row"><div class="file-icon">PDF</div><div><div class="value">Sales_CV.pdf</div><p class="screen-subtitle">Uzbek · Not parsed</p></div></div></div><div class="cv-card"><div class="row"><div class="file-icon">PDF</div><div><div class="value">English_CV.pdf</div><p class="screen-subtitle">English · Parsed</p></div></div></div><div class="cv-card"><div class="row"><div class="file-icon">PDF</div><div><div class="value">Uzbek_CV.pdf</div><p class="screen-subtitle">Uzbek · Parsed</p></div></div></div></div></div></div>
+          <div class="annotation"><h3>A. CV Manager main</h3><p>CV list shows default badge, parsing status, language/type tags, last update, usage count, and actions.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div><div class="phone-body"><h3 class="screen-title">CV upload states</h3><div class="empty-state" style="min-height:155px;"><div class="empty-art">CV</div><strong>Upload CV</strong><p class="screen-subtitle">PDF, DOC, DOCX · max 10 MB</p><button class="primary-btn">Choose file</button></div><div class="cv-card"><div class="row"><div class="file-icon">PDF</div><div><span class="label">Uploading</span><div class="value">Android_CV.pdf · 68%</div></div></div><div class="completion-bar"><span style="width:68%;"></span></div></div><div class="success-card"><span class="label">Uploaded</span><div class="value">CV ready for parsing</div></div><div class="error-card"><span class="label">Upload failed / unsupported format</span><div class="value">Only PDF, DOC, DOCX are supported</div></div><div class="card soft"><span class="label">Privacy note</span><div class="value">CV is shared only when you apply or choose to share it.</div></div></div></div></div>
+          <div class="annotation"><h3>B. CV upload screen</h3><p>Upload screen includes empty, uploading, uploaded, failed, unsupported format, file size, privacy, and parsing option.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div><div class="phone-body"><div class="screen-top"><button class="icon-btn">←</button><h3 class="screen-title">CV Preview</h3></div><div class="card soft" style="min-height:250px;display:grid;place-items:center;text-align:center;"><div><div class="file-icon" style="margin:0 auto 12px;">PDF</div><strong>Aziz_Karimov_CV.pdf</strong><p class="screen-subtitle">Preview area · controlled download/share</p></div></div><div class="cv-card selected"><span class="label">Used in applications</span><div class="value">Uzum Market · Samarqand Textile · Orom Market</div></div><button class="primary-btn">Set as default</button><div class="button-row"><button class="secondary-btn">Replace</button><button class="ghost-btn">Delete</button></div></div></div></div>
+          <div class="annotation"><h3>C. CV preview</h3><p>Preview keeps download/share controlled and shows default, replace, delete, and usage list.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div><div class="phone-body"><div class="screen-top"><button class="icon-btn">←</button><span class="screen-tag brand">Parsed CV</span></div><h3 class="screen-title">Review parsed data</h3><div class="profile-section"><div><span class="label">Contact info</span><div class="value">+998 90 123 45 67 · aziz.karimov@gmail.com</div></div></div><div class="profile-section"><div><span class="label">Experience</span><div class="value">Android Developer · Freelance · 2023 — Present</div></div></div><div class="profile-section"><div><span class="label">Education</span><div class="value">BSc Computer Science · Dongseo University</div></div></div><div class="profile-section"><div><span class="label">Skills</span><div class="value">Kotlin, Android, REST API, Firebase</div></div></div><div class="profile-section"><div><span class="label">Languages</span><div class="value">Uzbek Fluent · English Advanced</div></div></div><div class="card soft"><span class="label">Candidate control</span><div class="value">Only selected information will be added to your profile.</div></div><div class="button-row"><button class="secondary-btn">Edit before saving</button><button class="primary-btn">Apply to profile</button></div><button class="ghost-btn">Ignore parsed data · Upload another CV</button></div></div></div>
+          <div class="annotation"><h3>D. Parsed CV review</h3><p>Parsed fields can be applied, edited, ignored, or replaced with another upload.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div><div class="phone-body centered"><div class="empty-state"><div class="empty-art">CV</div><h3 class="screen-title">Hali CV yuklanmagan</h3><p class="screen-subtitle">CV tezroq ariza yuborish, yaxshi matching va kuchli profil uchun yordam beradi.</p><button class="primary-btn" style="width:100%;">Upload CV</button></div></div></div></div>
+          <div class="annotation"><h3>E. No CV empty state</h3><p>Empty state explains faster applications, better matching, and stronger profile.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Section 10</p>
+          <h2 class="section-title">Privacy settings</h2>
+          <p class="section-desc">Privacy uses plain language and clearly separates profile visibility, hidden companies, contact visibility, and blocking.</p>
+        </div>
+      </div>
+      <div class="phone-grid">
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div><div class="phone-body"><div class="screen-top"><button class="icon-btn">←</button><h3 class="screen-title">Profile visibility</h3></div><div class="privacy-card"><span class="label">Who can see me?</span><div class="chip-row"><span class="chip active">Public to verified employers</span><span class="chip">Visible only when I apply</span><span class="chip">Hidden from employers</span></div></div><div class="toggle-row"><div><span class="label">Open to offers</span><div class="value">Employers can discover profile</div></div><span class="toggle on"></span></div><div class="toggle-row"><div><span class="label">Show expected salary</span><div class="value">8 000 000 so‘m / oy</div></div><span class="toggle on"></span></div><div class="toggle-row"><div><span class="label">Show phone number</span><div class="value">Only based on settings</div></div><span class="toggle"></span></div><div class="toggle-row"><div><span class="label">Show Telegram</span><div class="value">@azizkarimov</div></div><span class="toggle on"></span></div><div class="toggle-row"><div><span class="label">Show email</span><div class="value">aziz.karimov@gmail.com</div></div><span class="toggle"></span></div><div class="card soft"><span class="label">Explanation</span><div class="value">Your contact details are only shared based on your privacy settings.</div></div></div></div></div>
+          <div class="annotation"><h3>A. Profile visibility settings</h3><p>Visibility and contact toggles use direct language and separate discovery from contact sharing.</p></div>
+        </article>
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div><div class="phone-body"><div class="screen-top"><button class="icon-btn">←</button><h3 class="screen-title">Hide from companies</h3></div><input class="input" value="Search company" /><div class="card soft"><span class="label">What hidden means</span><div class="value">Tanlangan kompaniyalar profilni qidiruvda ko‘rmaydi.</div></div><div class="hidden-company-row"><div><span class="label">Current employer hidden</span><div class="value">Private company</div></div><button class="ghost-btn">Remove</button></div><div class="hidden-company-row"><div><span class="label">Recruiter agencies hidden</span><div class="value">Agency group</div></div><button class="ghost-btn">Remove</button></div><div class="hidden-company-row"><div><span class="label">Uzum Market</span><div class="value">Allowed</div></div><button class="secondary-btn">Hide</button></div><div class="hidden-company-row"><div><span class="label">Orom Market</span><div class="value">Allowed</div></div><button class="secondary-btn">Hide</button></div></div></div></div>
+          <div class="annotation"><h3>B. Hide profile from companies</h3><p>Supports current-employer privacy, hidden lists, add/remove, and explanation of what hiding does.</p></div>
+        </article>
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div><div class="phone-body"><div class="screen-top"><button class="icon-btn">←</button><h3 class="screen-title">Contact visibility</h3></div><div class="privacy-card"><span class="label">Contact rule</span><div class="chip-row"><span class="chip active">Show contact only after I apply</span><span class="chip">Show contact to verified employers</span><span class="chip">Require my approval before employer contacts me</span></div></div><div class="toggle-row"><div><span class="label">Hide phone</span><div class="value">+998 90 123 45 67</div></div><span class="toggle on"></span></div><div class="toggle-row"><div><span class="label">Hide Telegram</span><div class="value">@azizkarimov</div></div><span class="toggle"></span></div><div class="toggle-row"><div><span class="label">Hide email</span><div class="value">aziz.karimov@gmail.com</div></div><span class="toggle on"></span></div><div class="card soft"><span class="label">Plain privacy explanation</span><div class="value">Employers see only what you allow, and only under the contact rule selected above.</div></div></div></div></div>
+          <div class="annotation"><h3>C. Contact visibility settings</h3><p>Contact visibility separates channel hiding from when employers can contact the candidate.</p></div>
+        </article>
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div><div class="phone-body"><div class="screen-top"><button class="icon-btn">←</button><h3 class="screen-title">Blocked companies</h3></div><div class="card soft"><span class="label">What blocking does</span><div class="value">Company cannot message you, cannot view your profile, and existing applications may be affected.</div></div><div class="hidden-company-row"><div><span class="label">Orom Market</span><div class="value">Reason: suspicious document request</div></div><button class="secondary-btn">Unblock</button></div><div class="hidden-company-row"><div><span class="label">Recruiter agency</span><div class="value">Reason optional</div></div><button class="secondary-btn">Unblock</button></div></div></div></div>
+          <div class="annotation"><h3>D. Blocked companies</h3><p>Blocked list shows reason, unblock, and the consequences of blocking.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Section 11</p>
+          <h2 class="section-title">Settings</h2>
+          <p class="section-desc">Settings home groups account, privacy, notifications, language, security, support, terms, and logout with Profile context.</p>
+        </div>
+      </div>
+      <div class="phone-grid">
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div><div class="phone-body with-nav"><div class="screen-top"><button class="icon-btn">←</button><h3 class="screen-title">Settings</h3></div><div class="settings-row"><div><span class="label">Account</span><div class="value">Phone, email, Telegram</div></div><span>›</span></div><div class="settings-row"><div><span class="label">Privacy</span><div class="value">Visibility and contacts</div></div><span>›</span></div><div class="settings-row"><div><span class="label">Notifications</span><div class="value">App, Telegram, email, SMS</div></div><span>›</span></div><div class="settings-row"><div><span class="label">Language</span><div class="value">O‘zbekcha</div></div><span>›</span></div><div class="settings-row"><div><span class="label">Security</span><div class="value">Sessions and login method</div></div><span>›</span></div><div class="settings-row"><div><span class="label">Help &amp; Support</span><div class="value">FAQ and contact</div></div><span>›</span></div><div class="settings-row"><div><span class="label">Terms &amp; Privacy</span><div class="value">Legal documents</div></div><span>›</span></div><div class="danger-card"><span class="label">Logout</span><div class="value">Hisobdan chiqish</div></div></div><nav class="bottom-nav"><div class="tab"><span class="tab-icon">H</span><span>Home</span></div><div class="tab"><span class="tab-icon">S</span><span>Search</span></div><div class="tab"><span class="tab-icon">B</span><span>Saved</span></div><div class="tab"><span class="tab-icon">I</span><span>Inbox</span></div><div class="tab active"><span class="tab-icon">P</span><span>Profile</span></div></nav></div></div>
+          <div class="annotation"><h3>A. Settings home</h3><p>Grouped settings rows stay readable and keep Profile active.</p></div>
+        </article>
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div><div class="phone-body"><div class="screen-top"><button class="icon-btn">←</button><h3 class="screen-title">Notifications</h3></div><div class="preference-card"><span class="label">Channels</span><div class="chip-row"><span class="chip active">App notifications</span><span class="chip active">Telegram</span><span class="chip">Email</span><span class="chip">SMS</span></div></div><div class="toggle-row"><div><span class="label">Job alerts</span><div class="value">New matching jobs</div></div><span class="toggle on"></span></div><div class="toggle-row"><div><span class="label">Application updates</span><div class="value">Viewed, interview, offer</div></div><span class="toggle on"></span></div><div class="toggle-row"><div><span class="label">Employer messages</span><div class="value">Inbox messages</div></div><span class="toggle on"></span></div><div class="toggle-row"><div><span class="label">Interview reminders</span><div class="value">1 hour before</div></div><span class="toggle on"></span></div><div class="toggle-row"><div><span class="label">Profile reminders</span><div class="value">Completion nudges</div></div><span class="toggle"></span></div><div class="toggle-row"><div><span class="label">Safety notices</span><div class="value">Always on</div></div><span class="toggle on"></span></div><div class="toggle-row"><div><span class="label">Daily digest</span><div class="value">19:00</div></div><span class="toggle on"></span></div><div class="toggle-row"><div><span class="label">Quiet hours</span><div class="value">23:00–08:00</div></div><span class="toggle on"></span></div><div class="settings-row"><div><span class="label">Telegram</span><div class="value">@azizkarimov connected</div></div><span class="screen-tag success">Connected</span></div></div></div></div>
+          <div class="annotation"><h3>B. Notification settings</h3><p>Channels, types, daily digest, quiet hours, and Telegram status are handled together.</p></div>
+        </article>
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div><div class="phone-body"><div class="screen-top"><button class="icon-btn">←</button><h3 class="screen-title">Language</h3></div><div class="card soft"><span class="label">Current language</span><div class="value">O‘zbekcha</div><p class="screen-subtitle">Language can be changed anytime.</p></div><div class="settings-row"><strong>O‘zbekcha</strong><span class="screen-tag brand">Current</span></div><div class="settings-row"><strong>Ўзбекча</strong><span>›</span></div><div class="settings-row"><strong>Русский</strong><span>›</span></div><div class="settings-row"><strong>English</strong><span>›</span></div><button class="primary-btn" style="margin-top:auto;">Save language</button></div></div></div>
+          <div class="annotation"><h3>C. Language settings</h3><p>Language settings include Uzbek Latin, Uzbek Cyrillic, Russian, English, current state, and save.</p></div>
+        </article>
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div><div class="phone-body"><div class="screen-top"><button class="icon-btn">←</button><h3 class="screen-title">Account</h3></div><div class="settings-row"><div><span class="label">Phone number</span><div class="value">+998 90 123 45 67</div></div><span class="screen-tag success">Verified</span></div><div class="settings-row"><div><span class="label">Email</span><div class="value">aziz.karimov@gmail.com</div></div><span class="screen-tag success">Verified</span></div><div class="settings-row"><div><span class="label">Telegram connection</span><div class="value">@azizkarimov</div></div><span>›</span></div><div class="settings-row"><div><span class="label">Password / login method</span><div class="value">Phone OTP</div></div><span>›</span></div><div class="settings-row"><div><span class="label">Active sessions</span><div class="value">2 devices</div></div><span>›</span></div><div class="settings-row"><div><span class="label">Data export</span><div class="value">Download profile data</div></div><span>›</span></div><div class="danger-card"><span class="label">Delete account</span><div class="value">Permanent action</div></div><div class="danger-card"><span class="label">Logout</span><div class="value">Sign out from this device</div></div></div></div></div>
+          <div class="annotation"><h3>D. Account settings</h3><p>Account settings include contact identity, sessions, data export, delete account, and logout.</p></div>
+        </article>
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div><div class="phone-body"><div class="screen-top"><button class="icon-btn">←</button><h3 class="screen-title">Help &amp; Support</h3></div><div class="settings-row"><div><span class="label">FAQ</span><div class="value">Common questions</div></div><span>›</span></div><div class="settings-row"><div><span class="label">Contact TARMOQDA support</span><div class="value">Support request</div></div><span>›</span></div><div class="settings-row"><div><span class="label">Telegram support</span><div class="value">@tarmoqda_support</div></div><span>›</span></div><div class="settings-row"><div><span class="label">Report problem</span><div class="value">Bug or suspicious flow</div></div><span>›</span></div><div class="settings-row"><div><span class="label">Safety guide</span><div class="value">Avoid scams and fake jobs</div></div><span>›</span></div><div class="card soft"><span class="label">Support note</span><div class="value">TARMOQDA jamoasi xavfsizlik va akkaunt muammolarini ko‘rib chiqadi. Never pay money to get a job.</div></div></div></div></div>
+          <div class="annotation"><h3>E. Help &amp; Support</h3><p>Support gives FAQ, TARMOQDA contact, Telegram support, report problem, and safety guide.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Section 12</p>
+          <h2 class="section-title">Account danger flows</h2>
+          <p class="section-desc">Delete and logout flows use clear confirmation, consequence language, and careful danger styling.</p>
+        </div>
+      </div>
+      <div class="phone-grid">
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div><div class="phone-body"><div class="danger-card"><span class="label">Delete account</span><div class="value">This action is permanent</div><p class="screen-subtitle">Profile, CVs, saved jobs will be deleted. Applications history may be retained only where legally required.</p></div></div><div class="dim"></div><div class="modal"><h3>Delete account?</h3><p class="screen-subtitle">Reason optional. Confirm with password or OTP before final delete.</p><div class="chip-row" style="margin:14px 0;"><span class="chip">Found job</span><span class="chip">Privacy concern</span><span class="chip">Not useful</span><span class="chip">Other</span></div><input class="input" value="OTP: 2846" /><div class="button-row" style="margin-top:14px;"><button class="secondary-btn">Cancel</button><button class="danger-btn">Final delete</button></div></div></div></div>
+          <div class="annotation"><h3>A. Delete account flow</h3><p>Deletion explains data impact, legal retention edge, optional reason, OTP/password confirmation, and final delete.</p></div>
+        </article>
+        <article class="phone-card">
+          <div class="phone-frame"><div class="phone-screen"><div class="phone-notch"></div><div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div><div class="phone-body"><div class="profile-header"><h3 class="screen-title">Settings</h3><p class="screen-subtitle">Aziz Karimov</p></div></div><div class="dim"></div><div class="bottom-sheet"><div class="sheet-handle"></div><div class="sheet-head"><h3>Hisobdan chiqmoqchimisiz?</h3></div><div class="button-row"><button class="secondary-btn">Cancel</button><button class="danger-btn">Logout</button></div></div></div></div>
+          <div class="annotation"><h3>B. Logout confirmation</h3><p>Simple bottom sheet confirms logout without mixing it with deletion.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Section 13</p>
+          <h2 class="section-title">Empty and edge states</h2>
+          <p class="section-desc">Profile sections recover gracefully when missing, failed, offline, or saved.</p>
+        </div>
+      </div>
+      <div class="state-grid">
+        <div class="state-panel"><h3>No CV uploaded</h3><div class="empty-state" style="min-height:150px;"><div class="empty-art">CV</div><strong>Upload CV</strong><p>Faster applications and better matching.</p></div></div>
+        <div class="state-panel"><h3>No work experience</h3><div class="empty-state" style="min-height:150px;"><div class="empty-art">W</div><strong>Add experience</strong><p>Freelance and internships count.</p></div></div>
+        <div class="state-panel"><h3>No education</h3><div class="empty-state" style="min-height:150px;"><div class="empty-art">E</div><strong>Add education</strong><p>University, courses, or vocational school.</p></div></div>
+        <div class="state-panel"><h3>No skills</h3><div class="empty-state" style="min-height:150px;"><div class="empty-art">S</div><strong>Add skills</strong><p>Kotlin, Excel, Sales, English.</p></div></div>
+        <div class="state-panel"><h3>No portfolio links</h3><div class="empty-state" style="min-height:150px;"><div class="empty-art">L</div><strong>Add portfolio</strong><p>GitHub, Behance, website, Telegram channel.</p></div></div>
+        <div class="state-panel"><h3>No hidden companies</h3><div class="empty-state" style="min-height:150px;"><div class="empty-art">H</div><strong>Nothing hidden</strong><p>Add current employer if needed.</p></div></div>
+        <div class="state-panel"><h3>CV parsing failed</h3><div class="error-card"><span class="label">Parsing error</span><div class="value">CV o‘qilmadi</div><p class="screen-subtitle">Upload another CV or fill manually.</p></div></div>
+        <div class="state-panel"><h3>Profile save failed</h3><div class="error-card"><span class="label">Save error</span><div class="value">Profil saqlanmadi</div><p class="screen-subtitle">Ma’lumotlar yo‘qolmadi. Qayta urinib ko‘ring.</p></div></div>
+        <div class="state-panel"><h3>Privacy saved toast</h3><div class="success-toast show" style="position:static;opacity:1;transform:none;">Privacy settings saved</div></div>
+        <div class="state-panel"><h3>Offline state</h3><div class="card soft"><span class="label">Offline</span><div class="value">Internet aloqasi yo‘q</div><p class="screen-subtitle">Changes will save when online.</p></div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Section 14</p>
+          <h2 class="section-title">Reusable component set</h2>
+          <p class="section-desc">Core profile, CV, privacy, settings, empty, error, and confirmation components used across this batch.</p>
+        </div>
+      </div>
+      <div class="component-board">
+        <div class="component-stack">
+          <div class="component-panel"><h3>Profile header and completion</h3><div class="profile-header"><div class="row"><div class="avatar sm">AK</div><div><strong>Aziz Karimov</strong><p class="screen-subtitle">Android Developer</p></div></div><div class="completion-bar"><span style="width:75%;"></span></div></div></div>
+          <div class="component-panel"><h3>Profile section card</h3><div class="profile-section"><div><span class="label">Job Preferences</span><div class="value">Hybrid / Remote</div></div><span>›</span></div></div>
+          <div class="component-panel"><h3>CV card</h3><div class="cv-card selected"><div class="row"><div class="file-icon">PDF</div><div><strong>Aziz_Karimov_CV.pdf</strong><p class="screen-subtitle">Default · Parsed</p></div></div></div></div>
+          <div class="component-panel"><h3>Experience and education cards</h3><div class="experience-card"><span class="label">Android Developer</span><div class="value">Freelance · 2023 — Present</div></div><div class="education-card"><span class="label">BSc Computer Science</span><div class="value">Dongseo University</div></div></div>
+          <div class="component-panel"><h3>Skills and language selector</h3><div class="token-row"><span class="skill-chip active">Kotlin</span><span class="skill-chip active">Android</span><span class="skill-chip">Excel</span></div><div class="language-level"><strong>English</strong><div class="level-options"><button>Beginner</button><button>Intermediate</button><button class="active">Advanced</button><button>Fluent</button></div></div></div>
+          <div class="component-panel"><h3>Certificate and portfolio</h3><div class="certificate-card"><span class="label">Certificate</span><div class="value">Android Development Certificate</div></div><div class="portfolio-card"><span class="label">GitHub</span><div class="value">github.com/azizkarimov</div></div></div>
+        </div>
+        <div class="component-stack">
+          <div class="component-panel"><h3>Preference selector</h3><div class="preference-card"><span class="label">Work format</span><div class="chip-row"><span class="chip active">Hybrid</span><span class="chip active">Remote</span><span class="chip">On-site</span></div></div></div>
+          <div class="component-panel"><h3>Privacy toggle card</h3><div class="privacy-card"><span class="label">Contact visibility</span><div class="toggle-row" style="padding:0;box-shadow:none;border:0;"><div><div class="value">Show Telegram</div></div><span class="toggle on"></span></div></div></div>
+          <div class="component-panel"><h3>Hidden company row</h3><div class="hidden-company-row"><div><span class="label">Current employer hidden</span><div class="value">Private company</div></div><button class="secondary-btn">Remove</button></div></div>
+          <div class="component-panel"><h3>Settings list item</h3><div class="settings-row"><div><span class="label">Notifications</span><div class="value">App, Telegram, email</div></div><span>›</span></div></div>
+          <div class="component-panel"><h3>Danger and confirmation</h3><div class="danger-card"><span class="label">Delete account</span><div class="value">Permanent action</div></div><div class="bottom-sheet" style="position:static;"><div class="sheet-handle"></div><div class="sheet-head"><h3>Confirm action</h3></div><div class="button-row"><button class="secondary-btn">Cancel</button><button class="danger-btn">Delete</button></div></div></div>
+          <div class="component-panel"><h3>Toast and error</h3><div class="success-toast show" style="position:static;opacity:1;transform:none;">Settings saved</div><div class="error-card"><span class="label">Error card</span><div class="value">Profile save failed</div></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll('.toggle').forEach((toggle) => {
+      toggle.addEventListener('click', () => {
+        toggle.classList.toggle('on');
+        const screen = toggle.closest('.phone-screen');
+        const toast = screen && screen.querySelector('.success-toast');
+        if (!toast) return;
+        toast.classList.add('show');
+        window.clearTimeout(toast._timer);
+        toast._timer = window.setTimeout(() => toast.classList.remove('show'), 1500);
+      });
+    });
+
+    document.querySelectorAll('.chip, .skill-chip').forEach((chip) => {
+      chip.addEventListener('click', () => chip.classList.toggle('active'));
+    });
+
+    document.querySelectorAll('.level-options button').forEach((button) => {
+      button.addEventListener('click', () => {
+        button.parentElement.querySelectorAll('button').forEach((item) => item.classList.remove('active'));
+        button.classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('.cv-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const parent = card.parentElement;
+        parent.querySelectorAll('.cv-card').forEach((item) => item.classList.remove('selected'));
+        card.classList.add('selected');
+      });
+    });
+
+    document.querySelectorAll('.show-toast').forEach((button) => {
+      button.addEventListener('click', () => {
+        const screen = button.closest('.phone-screen');
+        const toast = screen && screen.querySelector('.success-toast');
+        if (!toast) return;
+        toast.classList.add('show');
+        window.clearTimeout(toast._timer);
+        toast._timer = window.setTimeout(() => toast.classList.remove('show'), 1500);
+      });
+    });
+  </script>
+</body>
+</html>

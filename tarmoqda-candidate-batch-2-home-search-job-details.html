@@ -1,0 +1,2376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TARMOQDA Candidate App - Batch 2</title>
+  <style>
+    :root {
+      --brand: #1463E0;
+      --brand-dark: #0F4FC0;
+      --brand-light: #EAF2FF;
+      --bg: #FAFBFC;
+      --surface: #FFFFFF;
+      --text: #111827;
+      --muted: #677586;
+      --border: #E3E8EE;
+      --success: #12B76A;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+      --shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+      --shadow-soft: 0 4px 14px rgba(17, 24, 39, 0.06);
+      --shadow-strong: 0 18px 42px rgba(17, 24, 39, 0.16);
+      --radius: 20px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --radius-xs: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(180deg, #f4f8ff 0, var(--bg) 260px),
+        var(--bg);
+      color: var(--text);
+      font-family: Manrope, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .page {
+      width: min(1320px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 40px 0 96px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 28px;
+      align-items: start;
+      padding: 30px;
+      margin-bottom: 42px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(227, 232, 238, 0.9);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .eyebrow,
+    .pill,
+    .badge,
+    .screen-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .eyebrow {
+      min-height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--brand-light);
+      color: var(--brand-dark);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand);
+    }
+
+    h1 {
+      margin: 16px 0 10px;
+      max-width: 880px;
+      font-size: 44px;
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 780px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .pill {
+      min-height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand);
+    }
+
+    .hero-panel {
+      width: 320px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .metric {
+      padding: 16px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 28px;
+      line-height: 1;
+      margin-bottom: 7px;
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+      font-weight: 700;
+    }
+
+    .section {
+      margin-top: 46px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+
+    .section-kicker {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .section-desc {
+      max-width: 860px;
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .section-note {
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .phone-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      gap: 30px 26px;
+      align-items: start;
+    }
+
+    .phone-card {
+      min-width: 0;
+      display: grid;
+      gap: 12px;
+      justify-items: center;
+    }
+
+    .annotation,
+    .component-panel,
+    .state-panel {
+      width: 100%;
+      max-width: 402px;
+      padding: 16px;
+      border-radius: var(--radius);
+      background: #fff;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .annotation h3,
+    .component-panel h3,
+    .state-panel h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      line-height: 1.25;
+    }
+
+    .annotation p,
+    .component-panel p,
+    .state-panel p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .phone-frame {
+      width: min(100%, 402px);
+      padding: 12px;
+      border-radius: 40px;
+      background: linear-gradient(180deg, #161c27 0%, #070b12 100%);
+      box-shadow: 0 22px 60px rgba(7, 11, 18, 0.24);
+    }
+
+    .phone-screen {
+      position: relative;
+      height: 844px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border-radius: 30px;
+      background: var(--bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .phone-notch {
+      position: absolute;
+      z-index: 6;
+      top: 10px;
+      left: 50%;
+      width: 124px;
+      height: 28px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: #070b12;
+    }
+
+    .status-bar {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+      background: rgba(250, 251, 252, 0.94);
+      z-index: 5;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+    }
+
+    .phone-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding: 14px 16px 94px;
+      scrollbar-width: none;
+    }
+
+    .phone-body::-webkit-scrollbar {
+      display: none;
+    }
+
+    .phone-body.scroll-preview {
+      padding-bottom: 96px;
+    }
+
+    .screen-top,
+    .row,
+    .job-top,
+    .card-row,
+    .inline-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .screen-top,
+    .card-row {
+      justify-content: space-between;
+    }
+
+    .screen-title {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .screen-subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .screen-tag {
+      min-height: 26px;
+      align-self: flex-start;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .screen-tag.brand {
+      background: var(--brand-light);
+      color: var(--brand-dark);
+      border-color: rgba(20, 99, 224, 0.16);
+    }
+
+    .screen-tag.success {
+      background: #edfbf4;
+      color: #067647;
+      border-color: #c8f1d9;
+    }
+
+    .screen-tag.warn {
+      background: #fff8eb;
+      color: #a05a00;
+      border-color: #f8dfa3;
+    }
+
+    .screen-tag.danger {
+      background: #fff1f1;
+      color: #b42318;
+      border-color: #ffd5d2;
+    }
+
+    .avatar,
+    .company-logo,
+    .icon-btn,
+    .tab-icon,
+    .empty-art {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--brand-light);
+      color: var(--brand-dark);
+      font-weight: 800;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      box-shadow: var(--shadow-soft);
+      font-weight: 900;
+    }
+
+    .icon-btn.saved,
+    .save-toggle.is-saved {
+      color: var(--brand);
+      background: var(--brand-light);
+      border-color: rgba(20, 99, 224, 0.18);
+    }
+
+    .search-bar {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .search-bar input {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .search-symbol {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--brand-light);
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      overflow: visible;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .chip-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .chip.active {
+      background: var(--brand-light);
+      color: var(--brand-dark);
+      border-color: rgba(20, 99, 224, 0.16);
+    }
+
+    .chip.warn {
+      background: #fff8eb;
+      color: #a05a00;
+      border-color: #f8dfa3;
+    }
+
+    .card,
+    .job-card,
+    .warning-card,
+    .empty-state,
+    .bottom-sheet,
+    .toast,
+    .message-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card,
+    .warning-card,
+    .empty-state,
+    .message-card {
+      padding: 15px;
+    }
+
+    .card.soft {
+      background: linear-gradient(180deg, #f4f8ff 0%, #ffffff 72%);
+      border-color: #d9e7ff;
+    }
+
+    .card.success {
+      background: #effbf5;
+      border-color: #ccefd9;
+    }
+
+    .card.warning {
+      background: #fff8eb;
+      border-color: #f8dfa3;
+    }
+
+    .card.danger {
+      background: #fff1f1;
+      border-color: #ffd5d2;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 6px 0 0;
+    }
+
+    .section-label h3 {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+
+    .section-link {
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .label {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .value {
+      margin-top: 4px;
+      font-size: 16px;
+      font-weight: 850;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .small {
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .job-card {
+      position: relative;
+      padding: 15px;
+      overflow: hidden;
+    }
+
+    .job-card.featured {
+      border-color: rgba(20, 99, 224, 0.2);
+      background: linear-gradient(180deg, #f4f8ff 0%, #fff 58%);
+    }
+
+    .job-card.compact {
+      padding: 12px;
+      border-radius: var(--radius-md);
+    }
+
+    .job-card.compact .company-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+
+    .job-card.compact .job-title {
+      font-size: 15px;
+    }
+
+    .job-card.compact .meta-row {
+      margin-top: 9px;
+    }
+
+    .company-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #2d72ee 0%, #0f4fbb 100%);
+    }
+
+    .company-logo.green {
+      background: linear-gradient(135deg, #12b76a 0%, #067647 100%);
+    }
+
+    .company-logo.amber {
+      background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+    }
+
+    .company-logo.cyan {
+      background: linear-gradient(135deg, #06b6d4 0%, #0e7490 100%);
+    }
+
+    .company-logo.gray {
+      background: linear-gradient(135deg, #8a94a3 0%, #344052 100%);
+    }
+
+    .job-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .job-title {
+      margin: 0 0 5px;
+      font-size: 17px;
+      font-weight: 850;
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    .job-company {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .salary-label,
+    .location-label,
+    .work-label,
+    .experience-label,
+    .date-label,
+    .quick-apply {
+      min-height: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .salary-label {
+      background: #ecfdf3;
+      color: #067647;
+    }
+
+    .location-label {
+      background: #f2f5f9;
+      color: #4a5668;
+    }
+
+    .work-label {
+      background: #fff8eb;
+      color: #a05a00;
+    }
+
+    .experience-label {
+      background: #eef5ff;
+      color: var(--brand-dark);
+    }
+
+    .date-label {
+      background: #f6f7f9;
+      color: var(--muted);
+    }
+
+    .quick-apply {
+      background: var(--brand-light);
+      color: var(--brand-dark);
+    }
+
+    .verified-badge,
+    .warning-badge {
+      min-height: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .verified-badge {
+      color: var(--brand-dark);
+      background: var(--brand-light);
+    }
+
+    .verified-badge::before {
+      content: "✓";
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--brand);
+      color: #fff;
+      font-size: 10px;
+      line-height: 1;
+    }
+
+    .warning-badge {
+      color: #a05a00;
+      background: #fff8eb;
+      border: 1px solid #f8dfa3;
+    }
+
+    .warning-badge::before {
+      content: "!";
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--warning);
+      color: #fff;
+      font-size: 10px;
+    }
+
+    .job-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .primary-btn,
+    .secondary-btn,
+    .ghost-btn {
+      min-width: 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 14px;
+      padding: 0 16px;
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 850;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.18;
+    }
+
+    .primary-btn {
+      color: #fff;
+      background: var(--brand);
+      box-shadow: 0 8px 18px rgba(20, 99, 224, 0.22);
+    }
+
+    .primary-btn:hover {
+      background: var(--brand-dark);
+    }
+
+    .secondary-btn {
+      color: var(--text);
+      background: #fff;
+      border-color: var(--border);
+    }
+
+    .ghost-btn {
+      color: var(--muted);
+      background: transparent;
+    }
+
+    .primary-btn.disabled,
+    .secondary-btn.disabled,
+    .icon-btn.disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .button-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .button-row > .primary-btn,
+    .button-row > .secondary-btn {
+      width: 100%;
+    }
+
+    .bottom-nav {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      min-height: 72px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      padding: 10px 8px 8px;
+      border-radius: 24px;
+      border: 1px solid rgba(227, 232, 238, 0.9);
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 14px 34px rgba(17, 24, 39, 0.14);
+      backdrop-filter: blur(14px);
+      z-index: 8;
+    }
+
+    .tab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      color: #8a94a3;
+      font-size: 10px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .tab.active {
+      color: var(--brand);
+    }
+
+    .tab-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .tab.active .tab-icon {
+      background: var(--brand-light);
+    }
+
+    .tab-badge {
+      position: absolute;
+      top: 1px;
+      right: 14px;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+      background: var(--danger);
+      color: #fff;
+      border: 2px solid #fff;
+      font-size: 9px;
+      font-weight: 900;
+    }
+
+    .sticky-apply {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 96px;
+      z-index: 7;
+      display: flex;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 22px;
+      border: 1px solid rgba(227, 232, 238, 0.92);
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 14px 34px rgba(17, 24, 39, 0.14);
+      backdrop-filter: blur(14px);
+    }
+
+    .sticky-apply .primary-btn {
+      flex: 1;
+      min-height: 50px;
+      border-radius: 16px;
+    }
+
+    .sticky-apply .icon-btn {
+      min-width: 50px;
+      height: 50px;
+      border-radius: 16px;
+    }
+
+    .progress {
+      width: 100%;
+      height: 8px;
+      overflow: hidden;
+      margin-top: 10px;
+      border-radius: 999px;
+      background: #dce6f5;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--brand), #4f89f0);
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .info-tile {
+      padding: 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .info-tile strong {
+      display: block;
+      margin-top: 5px;
+      font-size: 14px;
+      line-height: 1.25;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+    }
+
+    .details-header {
+      display: grid;
+      gap: 12px;
+      text-align: center;
+      justify-items: center;
+      padding: 4px 4px 8px;
+    }
+
+    .details-header .company-logo {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      font-size: 18px;
+    }
+
+    .details-title {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .content-section {
+      padding: 15px;
+      border-radius: var(--radius);
+      background: #fff;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .content-section h4 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      line-height: 1.3;
+    }
+
+    .content-section p,
+    .content-section li {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .content-section p {
+      margin: 0;
+    }
+
+    .content-section ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .sticky-detail-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      margin: -4px -4px 0;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .sticky-detail-header .company-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      font-size: 11px;
+    }
+
+    .bottom-sheet {
+      position: absolute;
+      z-index: 20;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-height: 78%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      border-radius: 28px 28px 0 0;
+      box-shadow: 0 -18px 40px rgba(17, 24, 39, 0.18);
+      padding: 12px 16px 18px;
+      scrollbar-width: none;
+    }
+
+    .bottom-sheet::-webkit-scrollbar {
+      display: none;
+    }
+
+    .bottom-sheet.tall {
+      max-height: 86%;
+    }
+
+    .sheet-handle {
+      width: 44px;
+      height: 5px;
+      margin: 0 auto 14px;
+      border-radius: 999px;
+      background: #d4dae2;
+    }
+
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .sheet-head h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .filter-group {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .filter-group-title {
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .sheet-actions {
+      display: flex;
+      gap: 10px;
+      padding-top: 8px;
+      background: #fff;
+    }
+
+    .sheet-actions .secondary-btn,
+    .sheet-actions .primary-btn {
+      flex: 1;
+    }
+
+    .dim {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      background: rgba(17, 24, 39, 0.28);
+    }
+
+    .empty-state {
+      min-height: 230px;
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: 10px;
+      text-align: center;
+      box-shadow: none;
+    }
+
+    .empty-art {
+      width: 62px;
+      height: 62px;
+      border-radius: 22px;
+      background: var(--brand-light);
+      color: var(--brand);
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .warning-card {
+      display: flex;
+      gap: 12px;
+      background: #fff8eb;
+      border-color: #f8dfa3;
+      box-shadow: none;
+    }
+
+    .warning-card.danger {
+      background: #fff1f1;
+      border-color: #ffd5d2;
+    }
+
+    .warning-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      background: #fff;
+      color: var(--warning);
+      font-weight: 900;
+    }
+
+    .warning-card.danger .warning-icon {
+      color: var(--danger);
+    }
+
+    .toast {
+      position: absolute;
+      z-index: 30;
+      left: 22px;
+      right: 22px;
+      top: 64px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      transform: translateY(-12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast::before {
+      content: "✓";
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ecfdf3;
+      color: var(--success);
+      font-weight: 900;
+    }
+
+    .component-board {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .component-stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .component-panel {
+      display: grid;
+      gap: 12px;
+    }
+
+    .token-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .state-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .state-panel {
+      min-height: 220px;
+      display: grid;
+      align-content: start;
+      gap: 12px;
+    }
+
+    .skeleton {
+      position: relative;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e9eef5;
+    }
+
+    .skeleton::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.72), transparent);
+      animation: shimmer 1.5s infinite;
+    }
+
+    .skeleton.line {
+      height: 12px;
+      width: 100%;
+    }
+
+    .skeleton.line.short {
+      width: 58%;
+    }
+
+    .skeleton.block {
+      height: 92px;
+      border-radius: var(--radius-md);
+    }
+
+    .skeleton.circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+    }
+
+    @keyframes shimmer {
+      to {
+        transform: translateX(100%);
+      }
+    }
+
+    .fake-map {
+      min-height: 84px;
+      border-radius: var(--radius-md);
+      border: 1px dashed #cad3df;
+      background:
+        linear-gradient(90deg, transparent 49%, rgba(20,99,224,0.14) 50%, transparent 51%),
+        linear-gradient(0deg, transparent 49%, rgba(20,99,224,0.14) 50%, transparent 51%),
+        #f5f8fc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brand);
+      font-weight: 850;
+      font-size: 12px;
+    }
+
+    @media (max-width: 1200px) {
+      .hero,
+      .component-board {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-panel {
+        width: 100%;
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .state-grid {
+        grid-template-columns: repeat(2, minmax(260px, 1fr));
+      }
+    }
+
+    @media (max-width: 740px) {
+      .page {
+        width: min(100% - 24px, 1320px);
+        padding-top: 22px;
+      }
+
+      .hero {
+        padding: 22px 18px;
+      }
+
+      h1 {
+        font-size: 34px;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-note {
+        margin-top: 12px;
+      }
+
+      .hero-panel,
+      .state-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .phone-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .phone-frame {
+        width: min(100%, 402px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <span class="eyebrow">TARMOQDA Candidate App</span>
+        <h1>Batch 2: Home + Search + Job Details</h1>
+        <p class="hero-copy">
+          Mobile-first job discovery for Uzbekistan. This static design board covers candidate home states, search patterns,
+          filters, alerts, job detail pages, save/share/report flows, trust warnings, and loading/error states.
+        </p>
+        <div class="hero-pills">
+          <span class="pill">Candidate App</span>
+          <span class="pill">Mobile First</span>
+          <span class="pill">Job Discovery</span>
+          <span class="pill">Verified Employers</span>
+          <span class="pill">UZS Salaries</span>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="Prototype summary">
+        <div class="metric"><strong>3</strong><span>Home states</span></div>
+        <div class="metric"><strong>12</strong><span>Search and alert screens</span></div>
+        <div class="metric"><strong>6</strong><span>Job detail states</span></div>
+        <div class="metric"><strong>5</strong><span>Bottom navigation tabs</span></div>
+      </aside>
+    </header>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Section 2</p>
+          <h2 class="section-title">Home tab screens</h2>
+          <p class="section-desc">
+            Logged-in, guest, and new-user home states keep discovery open while clearly showing when sign-in, profile completion,
+            or CV upload improves the candidate experience.
+          </p>
+        </div>
+        <span class="section-note">Home tab active</span>
+      </div>
+
+      <div class="phone-grid">
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div>
+              <div class="phone-body">
+                <div class="screen-top">
+                  <div>
+                    <span class="screen-tag brand">Tashkent</span>
+                    <h3 class="screen-title">Salom, Aziz</h3>
+                    <p class="screen-subtitle">Bugun sizga mos vakansiyalar bor.</p>
+                  </div>
+                  <button class="icon-btn" aria-label="Notifications">N</button>
+                </div>
+                <div class="search-bar"><span class="search-symbol">Q</span><input value="Lavozim, kompaniya yoki kalit so‘z" aria-label="Search" /></div>
+                <div class="chip-row">
+                  <span class="chip active">Remote</span>
+                  <span class="chip">Full-time</span>
+                  <span class="chip">Internship</span>
+                  <span class="chip">Verified</span>
+                  <span class="chip">Salary shown</span>
+                </div>
+
+                <div class="section-label"><h3>Recommended jobs</h3><span class="section-link">Barchasi</span></div>
+                <div class="job-card featured">
+                  <div class="job-top">
+                    <div class="company-logo">UM</div>
+                    <div class="job-info">
+                      <h4 class="job-title">Android Developer</h4>
+                      <p class="job-company">Uzum Market <span class="verified-badge">Tasdiqlangan</span></p>
+                    </div>
+                    <button class="icon-btn save-toggle" aria-label="Save job">♡</button>
+                  </div>
+                  <div class="meta-row">
+                    <span class="salary-label">8 000 000–14 000 000 so‘m</span>
+                    <span class="location-label">Tashkent</span>
+                    <span class="work-label">Hybrid</span>
+                    <span class="quick-apply">Quick Apply</span>
+                  </div>
+                </div>
+
+                <div class="section-label"><h3>Top matches</h3><span class="section-link">3 ta yangi</span></div>
+                <div class="mini-grid">
+                  <div class="info-tile"><span class="label">Match</span><strong>Android · 92%</strong></div>
+                  <div class="info-tile"><span class="label">Salary</span><strong>8M+ so‘m</strong></div>
+                </div>
+
+                <div class="card">
+                  <div class="card-row">
+                    <div><span class="label">Application status</span><div class="value">2 ta suhbat kutilmoqda</div></div>
+                    <span class="screen-tag brand">Tracker</span>
+                  </div>
+                </div>
+                <div class="card soft">
+                  <div class="card-row">
+                    <div><span class="label">Profile completion</span><div class="value">65% tayyor</div></div>
+                    <span class="screen-tag">+35%</span>
+                  </div>
+                  <div class="progress"><span style="width:65%"></span></div>
+                </div>
+                <div class="card">
+                  <div class="card-row">
+                    <div><span class="label">Saved preview</span><div class="value">4 ta saqlangan ish</div></div>
+                    <span class="section-link">Ko‘rish</span>
+                  </div>
+                </div>
+                <div class="card warning">
+                  <span class="label">Job alert suggestion</span>
+                  <div class="value">Android Developer uchun Telegram eslatma</div>
+                </div>
+                <div class="section-label"><h3>Verified companies</h3><span class="section-link">24 ta</span></div>
+                <div class="chip-row"><span class="chip active">Uzum Market</span><span class="chip">Samarqand Textile</span><span class="chip">Orom Market</span></div>
+                <div class="card success"><span class="label">Career tip</span><div class="value">Maosh kutilmasini aniq yozing</div></div>
+              </div>
+              <nav class="bottom-nav" aria-label="Bottom navigation">
+                <div class="tab active"><span class="tab-icon">H</span><span>Home</span></div>
+                <div class="tab"><span class="tab-icon">S</span><span>Search</span></div>
+                <div class="tab"><span class="tab-icon">B</span><span>Saved</span></div>
+                <div class="tab"><span class="tab-icon">I</span><span>Inbox</span></div>
+                <div class="tab"><span class="tab-icon">P</span><span>Profile</span></div>
+              </nav>
+              <div class="toast" role="status">Vakansiya saqlandi</div>
+            </div>
+          </div>
+          <div class="annotation"><h3>A. Logged-in home dashboard</h3><p>Discovery, status preview, saved jobs, alerts, verified companies, and profile completion all stay within one scan path.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div>
+              <div class="phone-body">
+                <div class="screen-top">
+                  <div>
+                    <span class="screen-tag">Guest</span>
+                    <h3 class="screen-title">Ish qidirishni boshlang</h3>
+                    <p class="screen-subtitle">Vakansiyalarni ko‘ring, ariza uchun tizimga kiring.</p>
+                  </div>
+                  <button class="icon-btn" aria-label="Language">UZ</button>
+                </div>
+                <div class="search-bar"><span class="search-symbol">Q</span><input value="Lavozim yoki kompaniya" aria-label="Search" /></div>
+                <div class="card soft">
+                  <span class="label">Faster apply</span>
+                  <div class="value">Profil yarating va tezroq ariza yuboring</div>
+                  <p class="screen-subtitle">CV, telefon va Telegram bir marta saqlanadi.</p>
+                  <div class="button-row" style="margin-top:12px;">
+                    <button class="secondary-btn">Login</button>
+                    <button class="primary-btn">Create account</button>
+                  </div>
+                </div>
+                <div class="warning-card">
+                  <span class="warning-icon">i</span>
+                  <div><strong>Mehmon sifatida ishlarni ko‘rishingiz mumkin.</strong><p class="small muted">Ariza yuborish uchun tizimga kiring.</p></div>
+                </div>
+                <div class="section-label"><h3>Recommended jobs</h3><span class="section-link">Ko‘rish</span></div>
+                <div class="job-card">
+                  <div class="job-top">
+                    <div class="company-logo green">OR</div>
+                    <div class="job-info">
+                      <h4 class="job-title">Sotuvchi</h4>
+                      <p class="job-company">Orom Market <span class="verified-badge">Tasdiqlangan</span></p>
+                    </div>
+                    <button class="icon-btn save-toggle" aria-label="Save temporary">♡</button>
+                  </div>
+                  <div class="meta-row">
+                    <span class="salary-label">3 000 000–5 000 000 so‘m</span>
+                    <span class="location-label">Namangan</span>
+                    <span class="work-label">On-site</span>
+                  </div>
+                </div>
+                <div class="job-card">
+                  <div class="job-top">
+                    <div class="company-logo amber">ST</div>
+                    <div class="job-info">
+                      <h4 class="job-title">Buxgalter</h4>
+                      <p class="job-company">Samarqand Textile <span class="verified-badge">Tasdiqlangan</span></p>
+                    </div>
+                    <button class="icon-btn save-toggle" aria-label="Save temporary">♡</button>
+                  </div>
+                  <div class="meta-row">
+                    <span class="salary-label">5 000 000–8 000 000 so‘m</span>
+                    <span class="location-label">Samarqand</span>
+                    <span class="work-label">Full-time</span>
+                  </div>
+                </div>
+              </div>
+              <nav class="bottom-nav" aria-label="Bottom navigation">
+                <div class="tab active"><span class="tab-icon">H</span><span>Home</span></div>
+                <div class="tab"><span class="tab-icon">S</span><span>Search</span></div>
+                <div class="tab"><span class="tab-icon">B</span><span>Saved</span></div>
+                <div class="tab"><span class="tab-icon">I</span><span>Inbox</span></div>
+                <div class="tab"><span class="tab-icon">P</span><span>Profile</span></div>
+              </nav>
+              <div class="toast" role="status">Mehmon sifatida vaqtincha saqlandi</div>
+            </div>
+          </div>
+          <div class="annotation"><h3>B. Guest home state</h3><p>Guests can browse and search, while the apply and persistent-save value is introduced without blocking discovery.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div>
+              <div class="phone-body">
+                <div class="screen-top">
+                  <div>
+                    <span class="screen-tag success">New user</span>
+                    <h3 class="screen-title">TARMOQDAga xush kelibsiz</h3>
+                    <p class="screen-subtitle">Birinchi tavsiyalar uchun ish turini tanlang.</p>
+                  </div>
+                  <div class="avatar">AK</div>
+                </div>
+                <div class="search-bar"><span class="search-symbol">Q</span><input value="Qanday ish qidiryapsiz?" aria-label="Search" /></div>
+                <div class="card soft">
+                  <span class="label">Start setup</span>
+                  <div class="value">Qanday ish qidiryapsiz?</div>
+                  <div class="chip-row" style="margin-top:12px;"><span class="chip active">IT</span><span class="chip">Savdo</span><span class="chip">Buxgalteriya</span></div>
+                </div>
+                <div class="card">
+                  <div class="card-row">
+                    <div><span class="label">Upload CV</span><div class="value">CV yuklang</div><p class="screen-subtitle">Profil avtomatik to‘ldiriladi.</p></div>
+                    <button class="primary-btn">Upload</button>
+                  </div>
+                </div>
+                <div class="section-label"><h3>Browse popular jobs</h3><span class="section-link">Barchasi</span></div>
+                <div class="chip-row"><span class="chip active">Sotuvchi</span><span class="chip">Operator</span><span class="chip">Haydovchi</span></div>
+                <div class="section-label"><h3>Popular categories</h3></div>
+                <div class="mini-grid">
+                  <div class="info-tile"><span class="label">Category</span><strong>IT</strong></div>
+                  <div class="info-tile"><span class="label">Category</span><strong>Savdo</strong></div>
+                  <div class="info-tile"><span class="label">Category</span><strong>Ta’lim</strong></div>
+                  <div class="info-tile"><span class="label">Category</span><strong>Moliya</strong></div>
+                </div>
+                <div class="section-label"><h3>Verified companies</h3></div>
+                <div class="chip-row"><span class="chip active">Uzum Market</span><span class="chip">Orom Market</span><span class="chip">Samarqand Textile</span></div>
+              </div>
+              <nav class="bottom-nav" aria-label="Bottom navigation">
+                <div class="tab active"><span class="tab-icon">H</span><span>Home</span></div>
+                <div class="tab"><span class="tab-icon">S</span><span>Search</span></div>
+                <div class="tab"><span class="tab-icon">B</span><span>Saved</span></div>
+                <div class="tab"><span class="tab-icon">I</span><span>Inbox</span></div>
+                <div class="tab"><span class="tab-icon">P</span><span>Profile</span></div>
+              </nav>
+            </div>
+          </div>
+          <div class="annotation"><h3>C. New user empty home</h3><p>The empty dashboard gives useful paths immediately: search, CV upload, popular jobs, categories, and verified company browsing.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Section 3</p>
+          <h2 class="section-title">Search tab screens</h2>
+          <p class="section-desc">
+            Search supports fast discovery, dense scanning, filter and sort bottom sheets, and Uzbekistan-specific location selection.
+          </p>
+        </div>
+        <span class="section-note">Search tab active</span>
+      </div>
+
+      <div class="phone-grid">
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div>
+              <div class="phone-body">
+                <h3 class="screen-title">Search</h3>
+                <div class="search-bar"><span class="search-symbol">Q</span><input value="Lavozim, kompaniya, kalit so‘z" aria-label="Search" /></div>
+                <div class="section-label"><h3>Recent searches</h3><span class="section-link">Clear</span></div>
+                <div class="chip-row"><span class="chip">Android Developer</span><span class="chip">Buxgalter</span><span class="chip">Remote</span></div>
+                <div class="section-label"><h3>Popular searches</h3></div>
+                <div class="chip-row"><span class="chip active">Sotuvchi</span><span class="chip">Buxgalter</span><span class="chip">Android Developer</span></div>
+                <div class="chip-row"><span class="chip">Ingliz tili o‘qituvchisi</span><span class="chip">Operator</span><span class="chip">Haydovchi</span><span class="chip">SMM Manager</span></div>
+                <div class="section-label"><h3>Popular categories</h3></div>
+                <div class="mini-grid">
+                  <div class="info-tile"><span class="label">Category</span><strong>IT va dasturlash</strong></div>
+                  <div class="info-tile"><span class="label">Category</span><strong>Savdo</strong></div>
+                  <div class="info-tile"><span class="label">Category</span><strong>Moliya</strong></div>
+                  <div class="info-tile"><span class="label">Category</span><strong>Ta’lim</strong></div>
+                </div>
+                <div class="section-label"><h3>City shortcuts</h3></div>
+                <div class="chip-row"><span class="chip active">Tashkent</span><span class="chip">Namangan</span><span class="chip">Samarkand</span><span class="chip">Fergana</span></div>
+                <div class="section-label"><h3>Suggested filters</h3></div>
+                <div class="chip-row"><span class="chip">Verified only</span><span class="chip">Salary shown</span><span class="chip">Easy Apply</span></div>
+                <div class="card soft">
+                  <span class="label">Saved searches</span>
+                  <div class="value">Android · Tashkent · Daily</div>
+                </div>
+              </div>
+              <nav class="bottom-nav" aria-label="Bottom navigation">
+                <div class="tab"><span class="tab-icon">H</span><span>Home</span></div>
+                <div class="tab active"><span class="tab-icon">S</span><span>Search</span></div>
+                <div class="tab"><span class="tab-icon">B</span><span>Saved</span></div>
+                <div class="tab"><span class="tab-icon">I</span><span>Inbox</span></div>
+                <div class="tab"><span class="tab-icon">P</span><span>Profile</span></div>
+              </nav>
+            </div>
+          </div>
+          <div class="annotation"><h3>A. Search landing</h3><p>Recent searches, popular terms, categories, locations, filters, and saved alerts sit before query results.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div>
+              <div class="phone-body">
+                <div class="search-bar"><span class="search-symbol">Q</span><input value="Android Developer" aria-label="Search query" /></div>
+                <div class="card-row">
+                  <div><span class="label">Results</span><div class="value">124 ta vakansiya topildi</div></div>
+                  <div class="inline-actions"><button class="secondary-btn" style="min-height:40px;">Sort</button><button class="primary-btn" style="min-height:40px;">Filter</button></div>
+                </div>
+                <div class="chip-row"><span class="chip active">Tashkent</span><span class="chip active">Hybrid</span><span class="chip active">8M+</span><span class="chip">Verified</span></div>
+                <div class="job-card featured">
+                  <div class="job-top">
+                    <div class="company-logo">UM</div>
+                    <div class="job-info"><h4 class="job-title">Android Developer</h4><p class="job-company">Uzum Market <span class="verified-badge">Tasdiqlangan</span></p></div>
+                    <button class="icon-btn save-toggle">♡</button>
+                  </div>
+                  <div class="meta-row"><span class="salary-label">8 000 000–14 000 000 so‘m</span><span class="location-label">Tashkent</span><span class="work-label">Hybrid</span><span class="experience-label">2+ years</span></div>
+                  <div class="job-footer"><span class="date-label">Bugun joylandi</span><span class="quick-apply">Quick Apply</span></div>
+                </div>
+                <div class="job-card">
+                  <div class="job-top">
+                    <div class="company-logo cyan">FE</div>
+                    <div class="job-info"><h4 class="job-title">Ingliz tili o‘qituvchisi</h4><p class="job-company">Farg‘ona Education Center <span class="warning-badge">Pending</span></p></div>
+                    <button class="icon-btn save-toggle">♡</button>
+                  </div>
+                  <div class="meta-row"><span class="salary-label">4 000 000–7 000 000 so‘m</span><span class="location-label">Farg‘ona</span><span class="work-label">Part-time</span><span class="experience-label">1+ years</span></div>
+                  <div class="job-footer"><span class="date-label">Kecha</span><span class="screen-tag warn">Verification pending</span></div>
+                </div>
+              </div>
+              <nav class="bottom-nav" aria-label="Bottom navigation">
+                <div class="tab"><span class="tab-icon">H</span><span>Home</span></div>
+                <div class="tab active"><span class="tab-icon">S</span><span>Search</span></div>
+                <div class="tab"><span class="tab-icon">B</span><span>Saved</span></div>
+                <div class="tab"><span class="tab-icon">I</span><span>Inbox</span></div>
+                <div class="tab"><span class="tab-icon">P</span><span>Profile</span></div>
+              </nav>
+              <div class="toast">Vakansiya saqlandi</div>
+            </div>
+          </div>
+          <div class="annotation"><h3>B. Search results</h3><p>Large result cards keep salary, location, work format, experience, verification, and save action visible.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div>
+              <div class="phone-body">
+                <div class="search-bar"><span class="search-symbol">Q</span><input value="Android Developer" aria-label="Search query compact" /></div>
+                <div class="card-row">
+                  <div><span class="label">Compact mode</span><div class="value">124 results</div></div>
+                  <button class="secondary-btn" style="min-height:40px;">Large</button>
+                </div>
+                <div class="job-card compact">
+                  <div class="job-top">
+                    <div class="company-logo">UM</div>
+                    <div class="job-info"><h4 class="job-title">Android Developer</h4><p class="job-company">Uzum Market <span class="verified-badge">Verified</span></p></div>
+                    <button class="icon-btn save-toggle">♡</button>
+                  </div>
+                  <div class="meta-row"><span class="salary-label">8M–14M so‘m</span><span class="location-label">Tashkent</span><span class="date-label">Today</span></div>
+                </div>
+                <div class="job-card compact">
+                  <div class="job-top">
+                    <div class="company-logo green">OR</div>
+                    <div class="job-info"><h4 class="job-title">Sotuvchi</h4><p class="job-company">Orom Market <span class="verified-badge">Verified</span></p></div>
+                    <button class="icon-btn save-toggle">♡</button>
+                  </div>
+                  <div class="meta-row"><span class="salary-label">3M–5M so‘m</span><span class="location-label">Namangan</span><span class="date-label">2 days</span></div>
+                </div>
+                <div class="job-card compact">
+                  <div class="job-top">
+                    <div class="company-logo amber">ST</div>
+                    <div class="job-info"><h4 class="job-title">Buxgalter</h4><p class="job-company">Samarqand Textile <span class="verified-badge">Verified</span></p></div>
+                    <button class="icon-btn save-toggle">♡</button>
+                  </div>
+                  <div class="meta-row"><span class="salary-label">5M–8M so‘m</span><span class="location-label">Samarqand</span><span class="date-label">3 days</span></div>
+                </div>
+                <div class="job-card compact">
+                  <div class="job-top">
+                    <div class="company-logo cyan">FE</div>
+                    <div class="job-info"><h4 class="job-title">Ingliz tili o‘qituvchisi</h4><p class="job-company">Farg‘ona EC <span class="warning-badge">Pending</span></p></div>
+                    <button class="icon-btn save-toggle">♡</button>
+                  </div>
+                  <div class="meta-row"><span class="salary-label">4M–7M so‘m</span><span class="location-label">Farg‘ona</span><span class="date-label">5 days</span></div>
+                </div>
+              </div>
+              <nav class="bottom-nav" aria-label="Bottom navigation">
+                <div class="tab"><span class="tab-icon">H</span><span>Home</span></div>
+                <div class="tab active"><span class="tab-icon">S</span><span>Search</span></div>
+                <div class="tab"><span class="tab-icon">B</span><span>Saved</span></div>
+                <div class="tab"><span class="tab-icon">I</span><span>Inbox</span></div>
+                <div class="tab"><span class="tab-icon">P</span><span>Profile</span></div>
+              </nav>
+              <div class="toast">Vakansiya saqlandi</div>
+            </div>
+          </div>
+          <div class="annotation"><h3>C. Compact search results</h3><p>Dense mode keeps salary and location readable while reducing vertical space for power search sessions.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div>
+              <div class="phone-body">
+                <div class="search-bar"><span class="search-symbol">Q</span><input value="Android Developer" aria-label="Filter background" /></div>
+                <div class="job-card"><div class="job-top"><div class="company-logo">UM</div><div class="job-info"><h4 class="job-title">Android Developer</h4><p class="job-company">Uzum Market</p></div></div></div>
+              </div>
+              <div class="dim"></div>
+              <div class="bottom-sheet tall">
+                <div class="sheet-handle"></div>
+                <div class="sheet-head"><h3>Filter jobs</h3><button class="ghost-btn">Reset</button></div>
+                <div class="filter-group"><span class="filter-group-title">Location</span><div class="chip-row"><span class="chip active">Tashkent</span><span class="chip">Chilonzor</span><span class="chip">Yunusobod</span></div></div>
+                <div class="filter-group"><span class="filter-group-title">Salary range</span><div class="chip-row"><span class="chip">3M+</span><span class="chip active">8M+</span><span class="chip">12M+</span></div></div>
+                <div class="filter-group"><span class="filter-group-title">Category</span><div class="chip-row"><span class="chip active">IT</span><span class="chip">Sales</span><span class="chip">Finance</span></div></div>
+                <div class="filter-group"><span class="filter-group-title">Employment type</span><div class="chip-row"><span class="chip active">Full-time</span><span class="chip">Part-time</span><span class="chip">Internship</span><span class="chip">Contract</span></div></div>
+                <div class="filter-group"><span class="filter-group-title">Work format</span><div class="chip-row"><span class="chip">On-site</span><span class="chip active">Hybrid</span><span class="chip">Remote</span></div></div>
+                <div class="filter-group"><span class="filter-group-title">Experience level</span><div class="chip-row"><span class="chip">No experience</span><span class="chip">Junior</span><span class="chip active">Middle</span><span class="chip">Senior</span></div></div>
+                <div class="filter-group"><span class="filter-group-title">Language requirement</span><div class="chip-row"><span class="chip active">Uzbek</span><span class="chip">Russian</span><span class="chip">English</span></div></div>
+                <div class="filter-group"><span class="filter-group-title">Trust and speed</span><div class="chip-row"><span class="chip active">Verified companies only</span><span class="chip">Easy Apply only</span><span class="chip active">Salary shown only</span></div></div>
+                <div class="filter-group"><span class="filter-group-title">Posted date</span><div class="chip-row"><span class="chip">Today</span><span class="chip">Last 3 days</span><span class="chip active">Last 7 days</span><span class="chip">Last 30 days</span></div></div>
+                <div class="sheet-actions"><button class="secondary-btn">Clear all</button><button class="primary-btn">Show 124 results</button></div>
+              </div>
+            </div>
+          </div>
+          <div class="annotation"><h3>D. Filter bottom sheet</h3><p>Filters cover location, salary, category, employment, work format, level, language, trust flags, and posted date.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div>
+              <div class="phone-body"><div class="search-bar"><span class="search-symbol">Q</span><input value="Android Developer" /></div></div>
+              <div class="dim"></div>
+              <div class="bottom-sheet">
+                <div class="sheet-handle"></div>
+                <div class="sheet-head"><h3>Sort by</h3><button class="ghost-btn">Close</button></div>
+                <div class="filter-group">
+                  <span class="chip active">Most relevant</span>
+                  <span class="chip">Newest</span>
+                  <span class="chip">Salary high to low</span>
+                  <span class="chip">Closest location</span>
+                  <span class="chip">Best match</span>
+                  <span class="chip">Verified companies first</span>
+                </div>
+                <button class="primary-btn" style="width:100%;">Apply sort</button>
+              </div>
+            </div>
+          </div>
+          <div class="annotation"><h3>E. Sort bottom sheet</h3><p>Sort options stay short and clear: relevance, newest, salary, distance, match, and verified-first.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div>
+              <div class="phone-body">
+                <div class="screen-top"><h3 class="screen-title">Location</h3><button class="icon-btn">X</button></div>
+                <div class="search-bar"><span class="search-symbol">Q</span><input value="Search city or district" /></div>
+                <div class="card soft"><div class="card-row"><div><span class="label">Current location</span><div class="value">Use current location</div></div><button class="primary-btn">Allow</button></div></div>
+                <div class="section-label"><h3>Popular cities</h3></div>
+                <div class="chip-row"><span class="chip active">Tashkent</span><span class="chip">Namangan</span><span class="chip">Samarkand</span><span class="chip">Fergana</span></div>
+                <div class="section-label"><h3>Recently selected</h3></div>
+                <div class="chip-row"><span class="chip">Chilonzor</span><span class="chip">Yunusobod</span></div>
+                <div class="content-section">
+                  <h4>All locations</h4>
+                  <div class="token-row">
+                    <span class="chip active">Tashkent</span><span class="chip">Chilonzor</span><span class="chip">Yunusobod</span><span class="chip">Namangan</span><span class="chip">Samarkand</span><span class="chip">Fergana</span><span class="chip">Andijan</span><span class="chip">Bukhara</span>
+                  </div>
+                </div>
+                <div class="fake-map">Nearby jobs preview</div>
+              </div>
+            </div>
+          </div>
+          <div class="annotation"><h3>F. Location selector</h3><p>City and district selection supports current location, recent choices, and Uzbekistan city shortcuts.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Section 4</p>
+          <h2 class="section-title">Search empty and alert states</h2>
+          <p class="section-desc">
+            Empty search results should help candidates recover quickly, while alerts support app, Telegram, and email channels.
+          </p>
+        </div>
+      </div>
+
+      <div class="phone-grid">
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div>
+              <div class="phone-body">
+                <div class="search-bar"><span class="search-symbol">Q</span><input value="Senior Rust Developer Bukhara" /></div>
+                <div class="empty-state">
+                  <div class="empty-art">Q</div>
+                  <h3 class="screen-title">Hech narsa topilmadi</h3>
+                  <p class="screen-subtitle">Filtrlarni kamaytiring yoki kengroq kalit so‘z bilan qidiring.</p>
+                  <div class="button-row"><button class="secondary-btn">Remove filters</button><button class="primary-btn">Create job alert</button></div>
+                </div>
+                <div class="content-section">
+                  <h4>Suggestions</h4>
+                  <div class="token-row"><span class="chip">Try broader keyword</span><span class="chip">Browse popular jobs</span><span class="chip">Android Developer</span><span class="chip">Tashkent</span></div>
+                </div>
+              </div>
+              <nav class="bottom-nav"><div class="tab"><span class="tab-icon">H</span><span>Home</span></div><div class="tab active"><span class="tab-icon">S</span><span>Search</span></div><div class="tab"><span class="tab-icon">B</span><span>Saved</span></div><div class="tab"><span class="tab-icon">I</span><span>Inbox</span></div><div class="tab"><span class="tab-icon">P</span><span>Profile</span></div></nav>
+            </div>
+          </div>
+          <div class="annotation"><h3>A. No results state</h3><p>The empty state offers filter removal, broader queries, job alert creation, and popular jobs.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div>
+              <div class="phone-body">
+                <h3 class="screen-title">Job alert yaratish</h3>
+                <div class="card"><span class="label">Search query</span><div class="value">Android Developer</div></div>
+                <div class="card"><span class="label">Location</span><div class="value">Tashkent, Chilonzor</div></div>
+                <div class="card"><span class="label">Salary</span><div class="value">8 000 000 so‘mdan yuqori</div></div>
+                <div class="content-section">
+                  <h4>Frequency</h4>
+                  <div class="chip-row"><span class="chip active">Immediately</span><span class="chip">Daily</span><span class="chip">Weekly</span></div>
+                </div>
+                <div class="content-section">
+                  <h4>Notification channels</h4>
+                  <div class="chip-row"><span class="chip active">App notification</span><span class="chip active">Telegram</span><span class="chip">Email</span></div>
+                </div>
+                <button class="primary-btn">Job alert yaratish</button>
+              </div>
+              <nav class="bottom-nav"><div class="tab"><span class="tab-icon">H</span><span>Home</span></div><div class="tab active"><span class="tab-icon">S</span><span>Search</span></div><div class="tab"><span class="tab-icon">B</span><span>Saved</span></div><div class="tab"><span class="tab-icon">I</span><span>Inbox</span></div><div class="tab"><span class="tab-icon">P</span><span>Profile</span></div></nav>
+            </div>
+          </div>
+          <div class="annotation"><h3>B. Saved search / job alert</h3><p>Alerts store query, location, salary, frequency, and notification channel preferences.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div>
+              <div class="phone-body">
+                <div class="search-bar"><span class="search-symbol">Q</span><input value="Android Developer" /></div>
+                <div class="empty-state">
+                  <div class="empty-art">A</div>
+                  <h3 class="screen-title">Job alert yaratish uchun tizimga kiring</h3>
+                  <p class="screen-subtitle">Telegram, email va app eslatmalari akkauntingizga saqlanadi.</p>
+                  <button class="primary-btn" style="width:100%;">Login</button>
+                  <button class="secondary-btn" style="width:100%;">Create account</button>
+                  <button class="ghost-btn" style="width:100%;">Continue browsing</button>
+                </div>
+              </div>
+              <nav class="bottom-nav"><div class="tab"><span class="tab-icon">H</span><span>Home</span></div><div class="tab active"><span class="tab-icon">S</span><span>Search</span></div><div class="tab"><span class="tab-icon">B</span><span>Saved</span></div><div class="tab"><span class="tab-icon">I</span><span>Inbox</span></div><div class="tab"><span class="tab-icon">P</span><span>Profile</span></div></nav>
+            </div>
+          </div>
+          <div class="annotation"><h3>C. Guest login required</h3><p>The guest prompt explains why login is required without blocking continued browsing.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Section 5</p>
+          <h2 class="section-title">Job cards component set</h2>
+          <p class="section-desc">
+            Reusable job card components expose salary, location, verification, work format, type, experience, posted date, save state,
+            and quick apply affordance.
+          </p>
+        </div>
+      </div>
+
+      <div class="component-board">
+        <div class="component-stack">
+          <div class="component-panel">
+            <h3>Large job card</h3>
+            <div class="job-card">
+              <div class="job-top"><div class="company-logo">UM</div><div class="job-info"><h4 class="job-title">Android Developer</h4><p class="job-company">Uzum Market <span class="verified-badge">Tasdiqlangan kompaniya</span></p></div><button class="icon-btn save-toggle">♡</button></div>
+              <div class="meta-row"><span class="salary-label">8 000 000–14 000 000 so‘m</span><span class="location-label">Tashkent</span><span class="work-label">Hybrid</span><span class="experience-label">2+ years</span><span class="date-label">Bugun</span><span class="quick-apply">Quick Apply</span></div>
+            </div>
+          </div>
+          <div class="component-panel">
+            <h3>Compact job card</h3>
+            <div class="job-card compact">
+              <div class="job-top"><div class="company-logo green">OR</div><div class="job-info"><h4 class="job-title">Sotuvchi</h4><p class="job-company">Orom Market <span class="verified-badge">Verified</span></p></div><button class="icon-btn save-toggle">♡</button></div>
+              <div class="meta-row"><span class="salary-label">3M–5M so‘m</span><span class="location-label">Namangan</span><span class="work-label">Full-time</span><span class="date-label">2 days</span></div>
+            </div>
+          </div>
+          <div class="component-panel">
+            <h3>Featured job card</h3>
+            <div class="job-card featured">
+              <div class="job-top"><div class="company-logo amber">ST</div><div class="job-info"><h4 class="job-title">Buxgalter</h4><p class="job-company">Samarqand Textile <span class="verified-badge">Verified</span></p></div><button class="icon-btn saved">♥</button></div>
+              <div class="meta-row"><span class="salary-label">5 000 000–8 000 000 so‘m</span><span class="location-label">Samarqand</span><span class="work-label">On-site</span><span class="experience-label">1+ years</span><span class="quick-apply">Quick Apply</span></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="component-stack">
+          <div class="component-panel">
+            <h3>Labels and badges</h3>
+            <div class="token-row">
+              <span class="verified-badge">Verified employer</span>
+              <span class="warning-badge">Verification pending</span>
+              <span class="salary-label">UZS salary</span>
+              <span class="location-label">Location</span>
+              <span class="work-label">Work type</span>
+              <span class="experience-label">Experience</span>
+              <span class="quick-apply">Quick Apply</span>
+              <span class="date-label">Posted date</span>
+            </div>
+          </div>
+          <div class="component-panel">
+            <h3>Save states</h3>
+            <div class="token-row">
+              <button class="icon-btn">♡</button>
+              <button class="icon-btn saved">♥</button>
+              <button class="icon-btn disabled">♡</button>
+            </div>
+            <p>Unsaved, saved, and disabled/archive save states.</p>
+          </div>
+          <div class="component-panel">
+            <h3>Pending verification card</h3>
+            <div class="job-card">
+              <div class="job-top"><div class="company-logo cyan">FE</div><div class="job-info"><h4 class="job-title">Ingliz tili o‘qituvchisi</h4><p class="job-company">Farg‘ona Education Center <span class="warning-badge">Pending</span></p></div><button class="icon-btn">♡</button></div>
+              <div class="meta-row"><span class="salary-label">4 000 000–7 000 000 so‘m</span><span class="location-label">Farg‘ona</span><span class="work-label">Part-time</span><span class="experience-label">1+ years</span></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Section 6</p>
+          <h2 class="section-title">Job details screens</h2>
+          <p class="section-desc">
+            Job detail pages make compensation, company trust, responsibilities, requirements, benefits, language needs, similar jobs,
+            and the apply action easy to find.
+          </p>
+        </div>
+      </div>
+
+      <div class="phone-grid">
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div>
+              <div class="phone-body scroll-preview">
+                <div class="screen-top"><button class="icon-btn">←</button><div class="inline-actions"><button class="icon-btn">↗</button><button class="icon-btn save-toggle">♡</button></div></div>
+                <div class="details-header">
+                  <div class="company-logo">UM</div>
+                  <div>
+                    <h3 class="details-title">Android Developer</h3>
+                    <p class="job-company" style="justify-content:center;">Uzum Market <span class="verified-badge">Tasdiqlangan</span></p>
+                  </div>
+                  <div class="meta-row" style="justify-content:center;"><span class="location-label">Tashkent</span><span class="salary-label">8 000 000–14 000 000 so‘m</span><span class="date-label">Bugun joylandi</span></div>
+                </div>
+                <div class="mini-grid">
+                  <div class="info-tile"><span class="label">Salary</span><strong>8M–14M so‘m</strong></div>
+                  <div class="info-tile"><span class="label">Work format</span><strong>Hybrid</strong></div>
+                  <div class="info-tile"><span class="label">Type</span><strong>Full-time</strong></div>
+                  <div class="info-tile"><span class="label">Experience</span><strong>2+ years</strong></div>
+                  <div class="info-tile"><span class="label">Schedule</span><strong>5/2</strong></div>
+                  <div class="info-tile"><span class="label">Deadline</span><strong>30 May</strong></div>
+                </div>
+                <div class="content-section"><h4>About the role</h4><p>Uzum Market mobil ilovasida xaridorlar uchun tez, barqaror va qulay Android tajribasini rivojlantirasiz.</p></div>
+                <div class="content-section"><h4>Responsibilities</h4><ul><li>Kotlin asosida yangi funksiyalar yaratish</li><li>REST API va Firebase integratsiyasi</li><li>Crash va performance ko‘rsatkichlarini yaxshilash</li></ul></div>
+                <div class="content-section"><h4>Requirements</h4><ul><li>2+ yil Android tajriba</li><li>Kotlin, Java, Git, REST API</li><li>Uzbek yoki Russian, English documentation</li></ul></div>
+                <div class="content-section"><h4>Benefits</h4><p>Rasmiy ish, tibbiy sug‘urta, hybrid jadval, ichki o‘quv dasturlari.</p></div>
+              </div>
+              <div class="sticky-apply"><button class="icon-btn save-toggle">♡</button><button class="primary-btn">Ariza yuborish</button></div>
+              <nav class="bottom-nav"><div class="tab"><span class="tab-icon">H</span><span>Home</span></div><div class="tab active"><span class="tab-icon">S</span><span>Search</span></div><div class="tab"><span class="tab-icon">B</span><span>Saved</span></div><div class="tab"><span class="tab-icon">I</span><span>Inbox</span></div><div class="tab"><span class="tab-icon">P</span><span>Profile</span></div></nav>
+              <div class="toast">Vakansiya saqlandi</div>
+            </div>
+          </div>
+          <div class="annotation"><h3>A. Job details main</h3><p>Top actions, salary, work format, role content, and sticky apply are visible in a mobile-first layout.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div>
+              <div class="phone-body scroll-preview">
+                <div class="sticky-detail-header">
+                  <button class="icon-btn" style="width:36px;height:36px;">←</button>
+                  <div class="company-logo">UM</div>
+                  <div style="min-width:0;flex:1;"><strong>Android Developer</strong><div class="small muted">Uzum Market · Tashkent</div></div>
+                  <button class="icon-btn" style="width:36px;height:36px;">↗</button>
+                </div>
+                <div class="content-section"><h4>Responsibilities</h4><ul><li>Checkout va delivery tracking modullarini rivojlantirish</li><li>Offline fallback holatlarini yaxshilash</li><li>Code review va test coverage</li></ul></div>
+                <div class="content-section"><h4>Requirements</h4><ul><li>Kotlin Coroutines</li><li>MVVM yoki MVI pattern</li><li>REST API va Firebase</li></ul></div>
+                <div class="content-section"><h4>Language requirements</h4><p>Uzbek: Fluent · Russian: Intermediate · English: Technical reading.</p></div>
+                <div class="content-section"><h4>Benefits</h4><p>Hybrid ish, MacBook, learning budget, performance bonus.</p></div>
+              </div>
+              <div class="sticky-apply"><button class="icon-btn save-toggle">♡</button><button class="primary-btn">Ariza yuborish</button></div>
+              <nav class="bottom-nav"><div class="tab"><span class="tab-icon">H</span><span>Home</span></div><div class="tab active"><span class="tab-icon">S</span><span>Search</span></div><div class="tab"><span class="tab-icon">B</span><span>Saved</span></div><div class="tab"><span class="tab-icon">I</span><span>Inbox</span></div><div class="tab"><span class="tab-icon">P</span><span>Profile</span></div></nav>
+            </div>
+          </div>
+          <div class="annotation"><h3>B. Job details scrolled</h3><p>The compact sticky header keeps context while the bottom apply action remains ready.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div>
+              <div class="phone-body">
+                <div class="screen-top"><button class="icon-btn">←</button><h3 class="screen-title">Company</h3><button class="icon-btn">↗</button></div>
+                <div class="content-section">
+                  <div class="card-row">
+                    <div class="row"><div class="company-logo">UM</div><div><h4 style="margin:0;">Uzum Market</h4><p class="screen-subtitle">Retail/Tech · Tashkent</p></div></div>
+                    <span class="verified-badge">Verified</span>
+                  </div>
+                  <div class="meta-row"><span class="location-label">Tashkent</span><span class="work-label">1 000+ employees</span><span class="quick-apply">24 open jobs</span></div>
+                  <p style="margin-top:12px;">Uzum Market O‘zbekistondagi yirik e-commerce va retail platformalaridan biri.</p>
+                  <button class="secondary-btn" style="width:100%;margin-top:14px;">View company</button>
+                </div>
+                <div class="content-section"><h4>Open roles</h4><div class="job-card compact"><div class="job-top"><div class="company-logo">UM</div><div class="job-info"><h4 class="job-title">Android Developer</h4><p class="job-company">8M–14M so‘m · Tashkent</p></div><button class="icon-btn">♡</button></div></div></div>
+              </div>
+              <div class="sticky-apply"><button class="icon-btn save-toggle">♡</button><button class="primary-btn">Ariza yuborish</button></div>
+              <nav class="bottom-nav"><div class="tab"><span class="tab-icon">H</span><span>Home</span></div><div class="tab active"><span class="tab-icon">S</span><span>Search</span></div><div class="tab"><span class="tab-icon">B</span><span>Saved</span></div><div class="tab"><span class="tab-icon">I</span><span>Inbox</span></div><div class="tab"><span class="tab-icon">P</span><span>Profile</span></div></nav>
+            </div>
+          </div>
+          <div class="annotation"><h3>C. Company summary</h3><p>The company card surfaces verification, industry, location, size, open jobs, and a clear company-profile path.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div>
+              <div class="phone-body">
+                <div class="screen-top"><button class="icon-btn">←</button><h3 class="screen-title">Similar jobs</h3><button class="icon-btn">↗</button></div>
+                <div class="job-card compact"><div class="job-top"><div class="company-logo">UM</div><div class="job-info"><h4 class="job-title">Android Developer</h4><p class="job-company">Uzum Market <span class="verified-badge">Verified</span></p></div><button class="icon-btn save-toggle">♡</button></div><div class="meta-row"><span class="salary-label">8M–14M so‘m</span><span class="location-label">Tashkent</span></div></div>
+                <div class="job-card compact"><div class="job-top"><div class="company-logo green">OR</div><div class="job-info"><h4 class="job-title">Mobile Support Specialist</h4><p class="job-company">Orom Market <span class="verified-badge">Verified</span></p></div><button class="icon-btn save-toggle">♡</button></div><div class="meta-row"><span class="salary-label">5M–8M so‘m</span><span class="location-label">Namangan</span></div></div>
+                <div class="job-card compact"><div class="job-top"><div class="company-logo amber">ST</div><div class="job-info"><h4 class="job-title">Junior Android Developer</h4><p class="job-company">Samarqand Textile <span class="verified-badge">Verified</span></p></div><button class="icon-btn save-toggle">♡</button></div><div class="meta-row"><span class="salary-label">6M–9M so‘m</span><span class="location-label">Samarqand</span></div></div>
+                <div class="card soft"><span class="label">Job alert</span><div class="value">Similar Android jobs uchun eslatma yarating</div><button class="primary-btn" style="width:100%;margin-top:12px;">Job alert yaratish</button></div>
+              </div>
+              <nav class="bottom-nav"><div class="tab"><span class="tab-icon">H</span><span>Home</span></div><div class="tab active"><span class="tab-icon">S</span><span>Search</span></div><div class="tab"><span class="tab-icon">B</span><span>Saved</span></div><div class="tab"><span class="tab-icon">I</span><span>Inbox</span></div><div class="tab"><span class="tab-icon">P</span><span>Profile</span></div></nav>
+              <div class="toast">Vakansiya saqlandi</div>
+            </div>
+          </div>
+          <div class="annotation"><h3>D. Similar jobs section</h3><p>Compact similar cards give candidates a next step when they are not ready to apply.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div>
+              <div class="phone-body">
+                <div class="screen-top"><button class="icon-btn">←</button><span class="screen-tag success">Applied</span></div>
+                <div class="details-header"><div class="company-logo">UM</div><h3 class="details-title">Android Developer</h3><p class="job-company">Uzum Market <span class="verified-badge">Verified</span></p></div>
+                <div class="card success"><span class="label">Application status</span><div class="value">Applied · 22 May 2026</div><p class="screen-subtitle">Ish beruvchi CVingizni ko‘rib chiqmoqda.</p></div>
+                <div class="button-row"><button class="primary-btn">Ariza holatini ko‘rish</button><button class="secondary-btn">Message employer</button></div>
+                <div class="section-label"><h3>Similar jobs</h3></div>
+                <div class="job-card compact"><div class="job-top"><div class="company-logo amber">ST</div><div class="job-info"><h4 class="job-title">Junior Android Developer</h4><p class="job-company">Samarqand Textile</p></div><button class="icon-btn">♡</button></div></div>
+              </div>
+              <nav class="bottom-nav"><div class="tab"><span class="tab-icon">H</span><span>Home</span></div><div class="tab active"><span class="tab-icon">S</span><span>Search</span></div><div class="tab"><span class="tab-icon">B</span><span>Saved</span></div><div class="tab"><span class="tab-icon">I</span><span>Inbox</span></div><div class="tab"><span class="tab-icon">P</span><span>Profile</span></div></nav>
+            </div>
+          </div>
+          <div class="annotation"><h3>E. Already applied</h3><p>The primary action changes from apply to tracking the application, with messaging and similar jobs available.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div>
+              <div class="phone-body">
+                <div class="screen-top"><button class="icon-btn">←</button><span class="screen-tag danger">Expired</span></div>
+                <div class="details-header"><div class="company-logo gray">UM</div><h3 class="details-title">Android Developer</h3><p class="job-company">Uzum Market <span class="verified-badge">Verified</span></p></div>
+                <div class="card danger"><span class="label">Expired job</span><div class="value">Ariza qabul qilish tugagan</div><p class="screen-subtitle">Bu vakansiya arxivga o‘tkazilgan. O‘xshash vakansiyalarni ko‘ring.</p></div>
+                <button class="primary-btn">Similar verified jobs</button>
+                <div class="section-label"><h3>Similar jobs</h3></div>
+                <div class="job-card compact"><div class="job-top"><div class="company-logo green">OR</div><div class="job-info"><h4 class="job-title">Mobile Support Specialist</h4><p class="job-company">Orom Market <span class="verified-badge">Verified</span></p></div><button class="icon-btn">♡</button></div></div>
+              </div>
+              <div class="sticky-apply"><button class="icon-btn disabled">♡</button><button class="primary-btn disabled">Expired</button></div>
+              <nav class="bottom-nav"><div class="tab"><span class="tab-icon">H</span><span>Home</span></div><div class="tab active"><span class="tab-icon">S</span><span>Search</span></div><div class="tab"><span class="tab-icon">B</span><span>Saved</span></div><div class="tab"><span class="tab-icon">I</span><span>Inbox</span></div><div class="tab"><span class="tab-icon">P</span><span>Profile</span></div></nav>
+            </div>
+          </div>
+          <div class="annotation"><h3>F. Expired job state</h3><p>Expired roles disable apply, reduce save emphasis, and push candidates toward similar active jobs.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Section 7</p>
+          <h2 class="section-title">Save, share, and report states</h2>
+          <p class="section-desc">
+            These states cover saved feedback, guest prompts, share actions, and structured reports with a safety note.
+          </p>
+        </div>
+      </div>
+
+      <div class="phone-grid">
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div>
+              <div class="phone-body"><div class="job-card featured"><div class="job-top"><div class="company-logo">UM</div><div class="job-info"><h4 class="job-title">Android Developer</h4><p class="job-company">Uzum Market <span class="verified-badge">Verified</span></p></div><button class="icon-btn save-toggle is-saved">♥</button></div><div class="meta-row"><span class="salary-label">8M–14M so‘m</span><span class="location-label">Tashkent</span></div></div><div class="card success"><span class="label">Saved state</span><div class="value">Vakansiya saqlandi</div></div></div>
+              <nav class="bottom-nav"><div class="tab"><span class="tab-icon">H</span><span>Home</span></div><div class="tab active"><span class="tab-icon">S</span><span>Search</span></div><div class="tab"><span class="tab-icon">B</span><span>Saved</span></div><div class="tab"><span class="tab-icon">I</span><span>Inbox</span></div><div class="tab"><span class="tab-icon">P</span><span>Profile</span></div></nav>
+              <div class="toast show">Vakansiya saqlandi</div>
+            </div>
+          </div>
+          <div class="annotation"><h3>A. Save job state</h3><p>Save feedback uses both the icon state and a short toast.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div>
+              <div class="phone-body"><div class="job-card"><div class="job-top"><div class="company-logo">UM</div><div class="job-info"><h4 class="job-title">Android Developer</h4><p class="job-company">Uzum Market</p></div><button class="icon-btn">♡</button></div></div></div>
+              <div class="dim"></div>
+              <div class="bottom-sheet">
+                <div class="sheet-handle"></div>
+                <div class="sheet-head"><h3>Saqlash uchun login</h3><button class="ghost-btn">Close</button></div>
+                <p class="screen-subtitle">Saqlangan vakansiyalarni ko‘rish uchun tizimga kiring.</p>
+                <div class="button-row" style="margin-top:14px;"><button class="secondary-btn">Login</button><button class="primary-btn">Create account</button></div>
+                <button class="ghost-btn" style="width:100%;margin-top:8px;">Continue browsing</button>
+              </div>
+            </div>
+          </div>
+          <div class="annotation"><h3>B. Guest save prompt</h3><p>Guest save explains persistent saved jobs and leaves browsing available.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div>
+              <div class="phone-body"><div class="details-header"><div class="company-logo">UM</div><h3 class="details-title">Android Developer</h3><p class="job-company">Uzum Market</p></div></div>
+              <div class="dim"></div>
+              <div class="bottom-sheet">
+                <div class="sheet-handle"></div>
+                <div class="sheet-head"><h3>Share job</h3><button class="ghost-btn">Close</button></div>
+                <div class="mini-grid">
+                  <button class="secondary-btn">Copy link</button><button class="secondary-btn">Telegram</button><button class="secondary-btn">WhatsApp</button><button class="secondary-btn">Instagram story</button><button class="secondary-btn">SMS</button><button class="secondary-btn">More</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="annotation"><h3>C. Share job sheet</h3><p>Share channels match common local communication patterns, especially Telegram.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div>
+              <div class="phone-body"><div class="job-card"><div class="job-top"><div class="company-logo cyan">FE</div><div class="job-info"><h4 class="job-title">Ingliz tili o‘qituvchisi</h4><p class="job-company">Farg‘ona Education Center <span class="warning-badge">Pending</span></p></div></div></div></div>
+              <div class="dim"></div>
+              <div class="bottom-sheet tall">
+                <div class="sheet-handle"></div>
+                <div class="sheet-head"><h3>Report job</h3><button class="ghost-btn">Close</button></div>
+                <div class="filter-group"><div class="chip-row"><span class="chip">Fake vacancy</span><span class="chip active">Employer asks for money</span><span class="chip">Salary is misleading</span></div><div class="chip-row"><span class="chip">Wrong company information</span><span class="chip">Discriminatory content</span><span class="chip">Spam</span><span class="chip">Other</span></div></div>
+                <textarea style="width:100%;min-height:92px;border:1px solid var(--border);border-radius:16px;padding:12px;resize:none;" aria-label="Optional report details">Ish beruvchi ishga kirishdan oldin pul so‘radi.</textarea>
+                <div class="warning-card" style="margin-top:10px;"><span class="warning-icon">!</span><div><strong>Safety note</strong><p class="small muted">Hech qachon ishga kirish uchun pul to‘lamang.</p></div></div>
+                <button class="primary-btn" style="width:100%;margin-top:12px;">Submit report</button>
+              </div>
+            </div>
+          </div>
+          <div class="annotation"><h3>D. Report job sheet</h3><p>Structured report reasons help safety triage while reinforcing the no-payment rule.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Section 8</p>
+          <h2 class="section-title">Trust and safety job states</h2>
+          <p class="section-desc">
+            Unverified and suspicious vacancies are not styled as fully trusted. Warnings stay clear and actionable.
+          </p>
+        </div>
+      </div>
+
+      <div class="phone-grid">
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div>
+              <div class="phone-body">
+                <div class="job-card">
+                  <div class="job-top"><div class="company-logo cyan">FE</div><div class="job-info"><h4 class="job-title">Ingliz tili o‘qituvchisi</h4><p class="job-company">Farg‘ona Education Center <span class="warning-badge">Verification pending</span></p></div><button class="icon-btn">♡</button></div>
+                  <div class="meta-row"><span class="salary-label">4 000 000–7 000 000 so‘m</span><span class="location-label">Farg‘ona</span><span class="work-label">On-site</span></div>
+                </div>
+                <div class="warning-card"><span class="warning-icon">!</span><div><strong>This employer is not fully verified yet.</strong><p class="small muted">Be careful and never pay money to get a job.</p></div></div>
+                <button class="secondary-btn">Report company</button>
+              </div>
+              <div class="sticky-apply"><button class="icon-btn">♡</button><button class="primary-btn">Ariza yuborish</button></div>
+              <nav class="bottom-nav"><div class="tab"><span class="tab-icon">H</span><span>Home</span></div><div class="tab active"><span class="tab-icon">S</span><span>Search</span></div><div class="tab"><span class="tab-icon">B</span><span>Saved</span></div><div class="tab"><span class="tab-icon">I</span><span>Inbox</span></div><div class="tab"><span class="tab-icon">P</span><span>Profile</span></div></nav>
+            </div>
+          </div>
+          <div class="annotation"><h3>A. Unverified employer warning</h3><p>Warning styling is visible but not overly aggressive for pending verification.</p></div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="status-bar"><span>9:41</span><span class="status-icons">5G 89%</span></div>
+              <div class="phone-body">
+                <span class="screen-tag danger">Under review</span>
+                <h3 class="screen-title">This vacancy is under review</h3>
+                <div class="warning-card danger"><span class="warning-icon">!</span><div><strong>Payment request risk</strong><p class="small muted">If an employer asks for money, training fees, or documents through unofficial channels, report it.</p></div></div>
+                <div class="job-card compact"><div class="job-top"><div class="company-logo gray">?</div><div class="job-info"><h4 class="job-title">Operator</h4><p class="job-company">Unknown company</p></div></div></div>
+                <button class="primary-btn">Report job</button>
+                <button class="secondary-btn">Show similar verified jobs</button>
+                <div class="section-label"><h3>Similar verified jobs</h3></div>
+                <div class="job-card compact"><div class="job-top"><div class="company-logo green">OR</div><div class="job-info"><h4 class="job-title">Sotuvchi</h4><p class="job-company">Orom Market <span class="verified-badge">Verified</span></p></div><button class="icon-btn">♡</button></div></div>
+              </div>
+              <nav class="bottom-nav"><div class="tab"><span class="tab-icon">H</span><span>Home</span></div><div class="tab active"><span class="tab-icon">S</span><span>Search</span></div><div class="tab"><span class="tab-icon">B</span><span>Saved</span></div><div class="tab"><span class="tab-icon">I</span><span>Inbox</span></div><div class="tab"><span class="tab-icon">P</span><span>Profile</span></div></nav>
+            </div>
+          </div>
+          <div class="annotation"><h3>B. Suspicious job warning</h3><p>High-risk states use stronger warning treatment, reporting, and a safer verified-job path.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Section 9</p>
+          <h2 class="section-title">Loading and error states</h2>
+          <p class="section-desc">
+            Search and job details include loading skeletons, recoverable errors, unavailable jobs, and no-internet messaging.
+          </p>
+        </div>
+      </div>
+
+      <div class="state-grid">
+        <div class="state-panel">
+          <h3>Search loading skeleton</h3>
+          <div class="skeleton line"></div>
+          <div class="skeleton block"></div>
+          <div class="skeleton block"></div>
+          <div class="skeleton line short"></div>
+        </div>
+        <div class="state-panel">
+          <h3>Job detail loading skeleton</h3>
+          <div class="row"><div class="skeleton circle"></div><div style="flex:1;display:grid;gap:8px;"><div class="skeleton line"></div><div class="skeleton line short"></div></div></div>
+          <div class="skeleton block"></div>
+          <div class="skeleton block"></div>
+        </div>
+        <div class="state-panel">
+          <h3>Search error</h3>
+          <div class="empty-state" style="min-height:160px;"><div class="empty-art">!</div><strong>Qidiruv yuklanmadi</strong><p class="screen-subtitle">Qayta urinib ko‘ring yoki filtrlarni tozalang.</p><button class="primary-btn">Retry</button></div>
+        </div>
+        <div class="state-panel">
+          <h3>Job detail unavailable</h3>
+          <div class="empty-state" style="min-height:160px;"><div class="empty-art">X</div><strong>Vakansiya mavjud emas</strong><p class="screen-subtitle">U o‘chirilgan yoki muddati tugagan bo‘lishi mumkin.</p><button class="secondary-btn">Similar jobs</button></div>
+        </div>
+        <div class="state-panel">
+          <h3>No internet state</h3>
+          <div class="empty-state" style="min-height:160px;"><div class="empty-art">W</div><strong>Internet aloqasi yo‘q</strong><p class="screen-subtitle">Ulanishni tekshiring. Saqlangan vakansiyalar keyin ham ko‘rinadi.</p><button class="primary-btn">Try again</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll('.save-toggle').forEach((button) => {
+      button.addEventListener('click', () => {
+        button.classList.toggle('is-saved');
+        button.textContent = button.classList.contains('is-saved') ? '♥' : '♡';
+        const screen = button.closest('.phone-screen');
+        const toast = screen && screen.querySelector('.toast');
+        if (!toast) return;
+        toast.classList.add('show');
+        window.clearTimeout(toast._hideTimer);
+        toast._hideTimer = window.setTimeout(() => toast.classList.remove('show'), 1600);
+      });
+    });
+  </script>
+</body>
+</html>
